@@ -157,6 +157,11 @@ PARTICLE_BEFORE = ['一定', '一齊', '一直', '一係', '一路', '一早', '
 # before a pronoun or a word that starts a clause (咁我哋去啦, 係咁㗎,
 # 咁但係, 咁所以, 咁即係).
 LOWER_BEFORE = '一個半'
+# AA地 'somewhat A' (熱熱地 jit6 jit2 dei2) is added for these adjectives; the
+# rule in main() also applies to every AA地 the sources give. Left out: those
+# read as written adverbs (大大地, 慢慢地, 遠遠地, 冷冷地).
+AA_DEI = ('紅黑白黃綠藍灰肥瘦長短高矮闊窄厚薄重輕軟硬鬆實乾濕暖熱凍涼苦甜酸辣鹹淡'
+          '香臭腥靚醜怪傻蠢戇癡懶攰痕痛癢悶驚嬲滑嫩韌稔脆熟油圓尖扁彎斜貴平')
 MANNER_BEFORE = '㗎囉啦喎嘅呀啊咩喇嘛呢咧咋啫噃誒欸嗯嚟我你佢又都點咪但所其如而即跟另首'
 # 女 alone is 'female' (neoi5) before a noun (女同事, 女歌星) but 'daughter'
 # (neoi2) before a particle, a verb, a pronoun or a number (我個女啊, 個女
@@ -169,8 +174,9 @@ DAUGHTER_BEFORE = '啊呀喎㗎囉啦喇咩呢吖嚟來都會係就又有喺讀�
 # the delimitative 下 before 噉 (修下噉), 正 'great' (正啊), and 來 in the
 # colloquial 係 X 來嘅 construction, as older writing spells 嚟.
 CURATED_NEXT = {**{d + c: 'ni1' for d in '呢哩' for c in DEMONSTRATIVE_BEFORE},
-                **{'呢' + w: 'ne1' for w in PARTICLE_BEFORE},
-                '零蚊': 'leng4', '零鐘': 'leng4', '下噉': 'haa5', '正啊': 'zeng3',
+                # at most two characters after 呢: the readers look no further
+                **{'呢' + w[:2]: 'ne1' for w in PARTICLE_BEFORE},
+                '上晒': 'soeng5', '零蚊': 'leng4', '零鐘': 'leng4', '下噉': 'haa5', '正啊': 'zeng3',
                 '來嘅': 'lai4', '來㗎': 'lai4', '畫一': 'waak6', '畫個': 'waak6',
                 '咁不如': 'gam2', '請嘅': 'ceng2', '請嚟': 'ceng2', '請飲': 'ceng2',
                 '請食': 'ceng2', '請我': 'ceng2', '請佢': 'ceng2', '請人': 'ceng2',
@@ -230,6 +236,8 @@ CURATED_VARIANTS = {
 # guards: longer words that keep a new entry from capturing a phrase it
 # should not (集中咗 for 中咗, 絕種咗 for 種咗 ...).
 CURATED_WORDS = {
+    # corrections of 2026-12-07 (feedback/evaluation-2026-12-07.md)
+    '著西裝': 'zoek3 sai1 zong1', '樂而忘返': 'lok6 ji4 mong4 faan2',
     # rime errors
     '畀咗': 'bei2 zo2', '畀咗你': 'bei2 zo2 nei5', '畀咗佢': 'bei2 zo2 keoi5',
     '畀咗我': 'bei2 zo2 ngo5', '畀咗未': 'bei2 zo2 mei6',
@@ -1230,6 +1238,16 @@ def main():
     adverbs(added)
     from_cedict = collections.Counter(new[w][1] for w in added)
 
+    # AA地: the second A takes the high rising tone unless it is tone 1 or 2,
+    # and 地 (哋) is dei2 (words.hk; the sources have 凍凍地 dung3 dung3).
+    for a in AA_DEI:
+        words.setdefault(a + a + '地', [chars[a][0]] * 2 + ['dei2'])
+    adverbs(words)
+    for w, syls in words.items():
+        if len(w) == 3 and w[0] == w[1] and w[2] in '地哋':
+            a = syls[0]
+            words[w] = [a, a if a[-1] in '12' else a[:-1] + '2', 'dei2']
+
     allwords, n_aliases, clashes = with_aliases(words, canon)
 
     longest = collections.defaultdict(int)  # final char -> longest word
@@ -1334,6 +1352,8 @@ def main():
         tsv('chars.tsv', ((ch, d, ' '.join(o), '1' if fl else '0', str(cost_of(ch)))
                           for ch, (d, o, fl) in chars.items() if ch not in gone))
         tsv('finals.tsv', CURATED_FINALS.items())
+        # the readers look at the character and at most two after it
+        assert all(len(pat) <= 3 for pat in list(CURATED_NEXT) + list(simp_next)), 'next rule too long'
         tsv('next.tsv', sorted(CURATED_NEXT.items()))
         tsv('variants.tsv', ((v, s) for v, s in sorted(canon.items()) if v in chars))
         tsv('words.tsv', ((w, ' '.join(allwords[w]), str(cost_of(w))) for w in sorted(allwords)))

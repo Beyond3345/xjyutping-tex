@@ -26,6 +26,32 @@ written for the next maintainer, human or agent.
 
 # Part I: Releases
 
+## [Unreleased]
+
+### Fixed
+
+- AA地 "somewhat A" (熱熱地 jit6 jit2 dei2, 凍凍地 dung3 dung2 dei2): the
+  second A takes tone 2 unless it is tone 1 or 2, and 地 is dei2, for 62
+  common adjectives and every such word of the sources (teachers'
+  corrections of 2026-12-07).
+- 著西裝 zoek3, 上 before 晒 soeng5 (上晒堂), 樂而忘返 faan2.
+- A word given with `\setjyutping` that contains a character missing from the
+  data (`\setjyutping{𰻝𰻝麵}{biang4 biang4 min6}`) was never found; such a
+  character now takes its syllable in the word as its reading.
+- `lazy=all` turned -ng and -k into -n and -t after every vowel (星 *sin1*,
+  東 *dun1*, 六 *lut6*); it now does so only after aa, a, o and oe.
+- The rule for the particle 呢 *ne1* before 只不過 never applied, as rules
+  look at two characters after the one they read; it is now 呢只不.
+- `\setjyutping{行}{ haang4 }` kept the spaces, which made the ruby wider.
+- On a LaTeX older than 2022-06-01 (TeX Live 2021, stock Tectonic) the
+  package stopped with "Undefined control sequence"; it now says which
+  version it needs.
+
+### Changed
+
+- The counts of words and rules in README.md, and a note on the memory
+  XeLaTeX needs.
+
 ## [2.0.0] - 2026-11-11
 
 ### Added

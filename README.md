@@ -86,7 +86,7 @@ conditional settings should be kept outside the scope.
 | `format` | empty | Extra formatting, such as `\color{gray}`. |
 | `multiple` | empty | Formatting for guessed readings of characters with several readings, such as `\color{red}` for proofreading. |
 | `fancy` | `false` | Show tones in the style of Visual Jyutping (Section "Fancy tones"). |
-| `lazy` | `false` | Lazy sounds (懶音). `lazy` (or `lazy=true`) turns n- into l- (你 *lei5*), drops ng- (我 *o5*), drops the w of gw- and kw- before o (國 *gok3*) and turns ng alone into m (五 *m5*); `lazy=all` also turns final -ng into -n and -k into -t (講 *gon2*, 國 *got3*). Readings set with `\setjyutping` or `\xjyutping{..}{..}` are left alone. |
+| `lazy` | `false` | Lazy sounds (懶音). `lazy` (or `lazy=true`) turns n- into l- (你 *lei5*), drops ng- (我 *o5*), drops the w of gw- and kw- before o (國 *gok3*) and turns ng alone into m (五 *m5*); `lazy=all` also turns final -ng into -n and -k into -t after aa, a, o and oe (講 *gon2*, 國 *got3*, 香 *hoen1*), not after i, u and e (星 stays *sing1*, 東 *dung1*). Readings set with `\setjyutping` or `\xjyutping{..}{..}` are left alone. |
 | `script` | `auto` | Script of the text, which is `auto`, `simplified` or `traditional` (Section "Simplified characters"). The values also work on their own, as in `[simplified]`. |
 | `linebreak` | `false` | Keep the lines of the source (Section "Verse and lyrics"). |
 | `align` | `justify` | Alignment of the lines of a scope, which is `justify`, `left`, `centre` (or `center`) or `right`. The values also work on their own, as in `[linebreak,centre]`. |
@@ -231,7 +231,8 @@ also needs `xjyutping.lua`, installed next to `xjyutping.sty`. Under LuaLaTeX,
 - punctuation and line breaks follow the rules of LuaTeX-ja, so lines can
   break differently,
 - a paragraph can be any length, while XeLaTeX stops at about 15 000
-  characters,
+  characters ("TeX capacity exceeded"; the data alone takes about 60% of
+  XeLaTeX's main memory, so split long paragraphs or use LuaLaTeX),
 - compiling takes about 1.6 times as long and
 - text that comes from a macro takes the `\setjyutping` readings and, with
   `script=auto`, the script in force at the end of its paragraph.
@@ -287,7 +288,7 @@ data.
 The readings are stored in `xjyutping-chars.def` (27 508 characters) and
 `xjyutping-words.def` (about 104 000 words, with how often each is used),
 while `xjyutping-simp.def` holds the traditional form of 3 544 simplified
-characters, 2 700 simplified spellings of words and 71 rules for characters
+characters, 2 753 simplified spellings of words and 102 rules for characters
 standing alone. They
 are built by `tools/build-data.py` from six sources, which
 `tools/fetch-sources.sh` downloads,
@@ -297,9 +298,9 @@ are built by `tools/build-data.py` from six sources, which
 - rime-cantonese, for the default readings, the main word list and the word
   frequencies,
 - ToJyutping, for the choice between the readings rime gives a word and for
-  512 more words,
+  508 more words,
 - CC-Canto and the Cantonese readings of CC-CEDICT from Jyut Dictionary, for
-  2 531 more words,
+  2 622 more words,
 - OpenCC, for variant shapes and for the simplified characters and phrases
   and
 - 粵音資料集叢, for the readings of 640 rare characters.
@@ -370,7 +371,7 @@ We also thank the authors of the data sources,
   [rime-cantonese](https://github.com/rime/rime-cantonese) (粵語拼音輸入方案,
   CC BY 4.0), which gives the default readings and most of the words, and
   for [ToJyutping](https://github.com/CanCLID/ToJyutping) (BSD-2-Clause),
-  whose word list chooses between rime's readings of a word and adds 512
+  whose word list chooses between rime's readings of a word and adds 508
   words,
 - 石見田, for 粵音資料集叢 ([jyut.net](https://jyut.net/about), data at
   [jyutnet/cantonese-books-data](https://github.com/jyutnet/cantonese-books-data)),
