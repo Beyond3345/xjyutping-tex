@@ -1,6 +1,6 @@
 # xjyutping (LaTeX)
 
-Version 2.0.0 (2026-11-11). Versions follow
+Version 2.0.1 (2026-12-09). Versions follow
 [Semantic Versioning](https://semver.org), and the history of the project is
 kept in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -288,7 +288,7 @@ data.
 The readings are stored in `xjyutping-chars.def` (27 508 characters) and
 `xjyutping-words.def` (about 104 000 words, with how often each is used),
 while `xjyutping-simp.def` holds the traditional form of 3 544 simplified
-characters, 2 753 simplified spellings of words and 102 rules for characters
+characters, 2 755 simplified spellings of words and 102 rules for characters
 standing alone. They
 are built by `tools/build-data.py` from six sources, which
 `tools/fetch-sources.sh` downloads,

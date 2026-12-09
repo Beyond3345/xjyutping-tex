@@ -71,7 +71,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent     # xjyutping-tex
 ROOT = REPO.parent / 'jyutData'                            # the sources
 PY_DATA = REPO.parent / 'xjyutping-py' / 'src' / 'xjyutping' / 'data'
 SYL = re.compile(r'^[a-z]+[1-6]$')
-VERSION = '2026/11/11 v2.0.0'
+VERSION = '2026/12/09 v2.0.1'
 
 # Standalone default readings.  The first block settles characters that
 # rime-cantonese leaves undecided (every reading has the same weight); the
@@ -162,6 +162,8 @@ LOWER_BEFORE = '一個半'
 # read as written adverbs (大大地, 慢慢地, 遠遠地, 冷冷地).
 AA_DEI = ('紅黑白黃綠藍灰肥瘦長短高矮闊窄厚薄重輕軟硬鬆實乾濕暖熱凍涼苦甜酸辣鹹淡'
           '香臭腥靚醜怪傻蠢戇癡懶攰痕痛癢悶驚嬲滑嫩韌稔脆熟油圓尖扁彎斜貴平')
+# Colloquial adjective readings where the character's default is literary
+AA_DEI_READING = {'重': 'cung5', '輕': 'heng1', '韌': 'ngan6', '平': 'peng4'}
 MANNER_BEFORE = '㗎囉啦喎嘅呀啊咩喇嘛呢咧咋啫噃誒欸嗯嚟我你佢又都點咪但所其如而即跟另首'
 # 女 alone is 'female' (neoi5) before a noun (女同事, 女歌星) but 'daughter'
 # (neoi2) before a particle, a verb, a pronoun or a number (我個女啊, 個女
@@ -1241,11 +1243,12 @@ def main():
     # AA地: the second A takes the high rising tone unless it is tone 1 or 2,
     # and 地 (哋) is dei2 (words.hk; the sources have 凍凍地 dung3 dung3).
     for a in AA_DEI:
-        words.setdefault(a + a + '地', [chars[a][0]] * 2 + ['dei2'])
+        r = AA_DEI_READING.get(a, chars[a][0])
+        words.setdefault(a + a + '地', [r, r, 'dei2'])
     adverbs(words)
     for w, syls in words.items():
         if len(w) == 3 and w[0] == w[1] and w[2] in '地哋':
-            a = syls[0]
+            a = AA_DEI_READING.get(w[0], syls[0])
             words[w] = [a, a if a[-1] in '12' else a[:-1] + '2', 'dei2']
 
     allwords, n_aliases, clashes = with_aliases(words, canon)

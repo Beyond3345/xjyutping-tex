@@ -26,7 +26,7 @@ written for the next maintainer, human or agent.
 
 # Part I: Releases
 
-## [Unreleased]
+## [2.0.1] - 2026-12-09
 
 ### Fixed
 
