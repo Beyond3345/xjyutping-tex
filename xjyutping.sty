@@ -38,6 +38,12 @@
     The~package~option~`script=traditional'~left~out~the~data~for~
     simplified~text:~the~script~stays~traditional.
   }
+\msg_new:nnn { xjyutping } { late }
+  {
+    The~options~`lazy'~and~`script'~came~too~late~\msg_line_context:.~The~
+    enclosing~jyutpingscope~or~\token_to_str:N \xjyutping *~has~already~chosen~
+    the~readings~of~this~text:~give~the~option~to~that~one.
+  }
 % Under XeLaTeX xeCJK passes every Chinese character to a hook that builds
 % its cell.  Under LuaLaTeX the cells are built by xjyutping.lua after
 % LuaTeX-ja has laid out the characters.
@@ -97,8 +103,32 @@
   }
 % The package options are read here: the data loaded below depends on script.
 \ProcessKeyOptions [ xjyutping ]
+% \l__xjyutping_late_bool: these options changed lazy or script inside a
+% scope, whose text has been read already.
+\bool_new:N \l__xjyutping_enable_bool
+\bool_new:N \l__xjyutping_late_bool
+\tl_new:N \l__xjyutping_was_tl
+\cs_new_protected:Npn \__xjyutping_keys:n #1
+  {
+    \tl_set:Ne \l__xjyutping_was_tl { \l__xjyutping_lazy_tl / \l__xjyutping_script_tl }
+    \keys_set:nn { xjyutping } {#1}
+    \bool_set:Nn \l__xjyutping_late_bool
+      {
+        \l__xjyutping_enable_bool &&
+        ! \str_if_eq_p:ee { \l__xjyutping_was_tl }
+            { \l__xjyutping_lazy_tl / \l__xjyutping_script_tl }
+      }
+  }
+\cs_new_protected:Npn \__xjyutping_late:
+  {
+    \bool_if:NT \l__xjyutping_late_bool
+      {
+        \msg_warning:nn { xjyutping } { late }
+        \bool_set_false:N \l__xjyutping_late_bool
+      }
+  }
 \NewDocumentCommand \xjyutpingsetup { m }
-  { \keys_set:nn { xjyutping } {#1} \__xjyutping_lua_resnap: }
+  { \__xjyutping_keys:n {#1} \__xjyutping_late: \__xjyutping_lua_resnap: }
 
 % ---------------------------------------------------------------------------
 % Data.  \xjp@c@<char>: default reading.  \xjp@m@<char>: the other readings
@@ -182,7 +212,6 @@
 % ---------------------------------------------------------------------------
 % Variables
 % ---------------------------------------------------------------------------
-\bool_new:N \l__xjyutping_enable_bool
 \bool_new:N \l__xjyutping_scope_bool
 \bool_new:N \l__xjyutping_active_bool
 \bool_new:N \l__xjyutping_space_bool
@@ -1827,6 +1856,7 @@
   {
     \int_compare:nNnTF \l__xjyutping_pass_int = 1
       {
+        \__xjyutping_late:
         \__xjyutping_flush:
         \__xjyutping_measure:e
           { \exp_args:NV \__xjyutping_mark_reading:N \l__xjyutping_tok_tl }
@@ -2094,13 +2124,19 @@
       {
         \file_get:nnN {#1} { } \l__xjyutping_out_tl
         \__xjyutping_split_pars:NV \l__xjyutping_file_tl \l__xjyutping_out_tl
-        \int_compare:nNnT \l__xjyutping_pass_int = 1
-          { \__xjyutping_judge:N \l__xjyutping_file_tl }
         \use:e
           {
+            \int_compare:nNnT \l__xjyutping_pass_int = 1
+              { \__xjyutping_judge:N \exp_not:N \l__xjyutping_file_tl }
             \exp_not:N \__xjyutping_walk_file:nn
               { \exp_not:V \l__xjyutping_file_tl }
               { \int_use:N \l__xjyutping_par_int }
+            \__xjyutping_script_back:N
+              \bool_if:NTF \l__xjyutping_simp_bool
+                { \exp_not:N \c_true_bool } { \exp_not:N \c_false_bool }
+            \bool_if:NTF \g__xjyutping_simp_bool
+              { \bool_gset_true:N } { \bool_gset_false:N }
+              \exp_not:N \g__xjyutping_simp_bool
           }
       }
       { \__xjyutping_put:n { \input {#1} } }
@@ -2136,7 +2172,17 @@
       }
       { \prg_return_false: }
   }
-% The first paragraph of the file carries on the current one.
+% The first paragraph of the file carries on the current one.  After the
+% file the text around the \input has its own script again; a run that is
+% still open is of the file, if the scripts differ.
+\cs_new_protected:Npn \__xjyutping_script_back:N #1
+  {
+    \bool_xor:nnT { \l__xjyutping_simp_bool } {#1}
+      {
+        \__xjyutping_flush:
+        \bool_set_eq:NN \l__xjyutping_simp_bool #1
+      }
+  }
 \cs_new_protected:Npn \__xjyutping_walk_file:nn #1#2
   {
     \int_zero:N \l__xjyutping_par_int
@@ -2561,7 +2607,7 @@
 \int_new:N \l__xjyutping_nest_int
 \NewDocumentEnvironment { jyutpingscope } { O { } }
   {
-    \keys_set:nn { xjyutping } {#1}
+    \__xjyutping_keys:n {#1}
     \str_if_eq:VnF \l__xjyutping_align_tl { justify } { \par }
     \__xjyutping_baselineskip:
     \__xjyutping_align:
@@ -2657,7 +2703,7 @@
       { \IfBooleanTF {#1} {#3} { #3 \use_none:n } } % in running heads
       {
         \group_begin:
-        \keys_set:nn { xjyutping } {#2}
+        \__xjyutping_keys:n {#2}
         \IfBooleanTF {#1}
           {
             \__xjyutping_prepare:n {#3}

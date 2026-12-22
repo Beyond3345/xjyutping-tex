@@ -96,6 +96,11 @@ In the debug log, `w` marks a word, `u` a reading you set, `m` a guessed
 reading (with the other readings in brackets) and `s` a character with only
 one reading.
 
+The readings of a scope are chosen when it is read, so `lazy` and `script`
+must be given to the scope itself. An `\xjyutpingsetup` inside the scope, or
+the options of a scope nested in it, come too late for them and give a
+warning. An `\xjyutping*[lazy]{…}` inside a scope works.
+
 ## Fancy tones
 
 The `fancy` option replaces each tone number with a small stroke showing the

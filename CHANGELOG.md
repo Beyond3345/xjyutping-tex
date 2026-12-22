@@ -33,9 +33,16 @@ written for the next maintainer, human or agent.
 - A variation selector (U+FE00 to U+FE0F, U+E0100 to U+E01EF) inside a word
   split it, so 銀 with a selector before 行 read *haang4*; under LuaLaTeX a
   zero-width space or joiner did the same. Neither ends a run now.
+- 呢趟 "this trip" is ni1 tong3, and 咁呢 and 咁又 are gam2 ne1 and gam2 jau6
+  (HKCanCor has them as 噉呢 145 times and 噉又 52 times); the word list gave
+  ne1 and gam3.
+- After an `\input` inside a scope, the rest of the text was read in the
+  script of the file instead of its own (`script=auto`).
 
 ### Changed
 
+- `lazy` or `script` given inside a scope, with `\xjyutpingsetup` or to a
+  nested scope, changes no reading, as before, and now gives a warning.
 - The manual and README say that a single character's reading set with
   `\setjyutping` belongs to the character as typed.
 

@@ -84,14 +84,12 @@ CURATED_DEFAULTS = {
     '行': 'haang4', # 行去 (walk); 銀行/行為 come from the word list
     '料': 'liu2',   # 有料, 材料 via words
     '咪': 'mai6',   # 咪係囉
-    '咯': 'lok3',
     '率': 'leot2',
     '刊': 'hon2',
     '撈': 'lou1',
     '彙': 'wui6',
     '嗎': 'maa3',
     '嘎': 'gaa4',
-    '咧': 'le4',
     '量': 'loeng6', # 廢物量, 交易量; the verb 量 comes from words
 
     '返': 'faan1',  # 得返, 返中環; literary 往返/返回 are words
@@ -322,6 +320,10 @@ CURATED_WORDS = {
     '係人都會': 'hai6 jan4 dou1 wui5', '國際都會': 'gwok3 zai3 dou1 wui6',
     '都會區': 'dou1 wui6 keoi1', '係呢': 'hai6 ne1',
     '呢就': 'ne1 zau6', '呢都': 'ne1 dou1', '呢又': 'ne1 jau6',
+    # rime has le1 (the particle) in 呢趟 'this trip' and gam3 in 咁呢 and 咁又,
+    # against CURATED_NEXT; HKCanCor, which writes gam2 as 噉, has 噉呢 145
+    # times and 噉又 52 times, and never 咁呢 or 咁又
+    '呢趟': 'ni1 tong3', '咁呢': 'gam2 ne1', '咁又': 'gam2 jau6',
     # 1.5.0: 重 'heavy' now that 重 alone is zung6; 上 in the tone names and
     # as the verb 'put on, serve'; 判斷 'judge' is dyun3 (dyun6 is 'break');
     # the MTR lines read 綫 sin3 (鐵綫 'wire' would take them otherwise)
@@ -373,7 +375,7 @@ CURATED_WORDS = {
     '為求': 'wai6 kau4', '為方便': 'wai6 fong1 bin6', '為保護': 'wai6 bou2 wu6',
     '平機票': 'peng4 gei1 piu3', '平過': 'peng4 gwo3', '幾平': 'gei2 peng4',
     '麻雀': 'maa4 zoek2', '打麻雀': 'daa2 maa4 zoek2', '度來度去': 'dok6 loi4 dok6 heoi3',
-    '生死': 'saang1 sei2', '呢位': 'ni1 wai2', '嗰位': 'go2 wai2',
+    '呢位': 'ni1 wai2', '嗰位': 'go2 wai2',
     '上嚟講': 'soeng6 lai4 gong2', '上過': 'soeng5 gwo3', '上巴士': 'soeng5 baa1 si2',
     '重重覆覆': 'cung4 cung4 fuk1 fuk1', '生字': 'saang1 zi6', '人物': 'jan4 mat6',
     '處理': 'cyu5 lei5', '宿舍': 'suk1 se3', '孫悟空': 'syun1 ng6 hung1',
