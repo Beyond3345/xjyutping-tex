@@ -162,6 +162,9 @@
 % character for the rest of the package.  \xjp@ss@<char>: the same for a
 % character that is read as another one in simplified text only.
 % \xjp@st@<char>: exists for a character of traditional script only.
+% \xjp@sr@<char>: the character that a Kangxi radical (U+2F08 for 人) or a
+% compatibility ideograph stands for; it is taken for that one before
+% anything is looked up (\__xjyutping_plain_han:n), and also gets a \xjp@c@.
 % \xjp@sw@<word>: <cost>,<readings> of an alias, a spelling that simplified
 % text is looked up under before the word list (then also \xjp@usw@<word>
 % for a user's word).  \xjp@sp@<prev><char> and \xjp@sn@<char><next>: the
@@ -176,6 +179,11 @@
 \cs_new_protected:cpn { xjp@SA } #1#2;
   {
     \cs_gset_nopar:cpn { xjp@sa@ #1 } {#2}
+    \cs_gset_eq:cc { xjp@c@ #1 } { xjp@c@ #2 }
+  }
+\cs_new_protected:cpn { xjp@SR } #1#2;
+  {
+    \cs_gset_nopar:cpn { xjp@sr@ #1 } {#2}
     \cs_gset_eq:cc { xjp@c@ #1 } { xjp@c@ #2 }
   }
 \cs_new_protected:cpn { xjp@SS } #1#2; { \cs_gset_nopar:cpn { xjp@ss@ #1 } {#2} }
@@ -794,6 +802,8 @@
 % the .aux file.
 \bool_new:N \l__xjyutping_simp_bool
 \bool_new:N \g__xjyutping_simp_bool
+\cs_new:Npn \__xjyutping_plain_han:n #1
+  { \cs_if_exist_use:cF { xjp@sr@ #1 } { \exp_not:n {#1} } }
 \cs_new:Npn \__xjyutping_fold_a:n #1
   { \cs_if_exist_use:cF { xjp@sa@ #1 } { \exp_not:n {#1} } }
 \cs_new:Npn \__xjyutping_fold_s:n #1
@@ -851,7 +861,15 @@
 \cs_new:Npn \__xjyutping_evidence:N #1
   {
     \cs_if_exist:cTF { xjp@sa@ #1 }
-      { + 1 } { \cs_if_exist:cT { xjp@st@ #1 } { - 1 } }
+      { + 1 }
+      {
+        \cs_if_exist:cTF { xjp@st@ #1 }
+          { - 1 }
+          {
+            \cs_if_exist:cT { xjp@sr@ #1 }
+              { \exp_args:Nv \__xjyutping_evidence:N { xjp@sr@ #1 } }
+          }
+      }
   }
 
 % Default reading of a character standing alone; #2 is f at the end of a
@@ -942,7 +960,7 @@
     \tl_if_empty:NTF \g__xjyutping_mark_tl
       {
         \__xjyutping_mode:
-        \__xjyutping_lookup:nn {#1} { }
+        \__xjyutping_lookup:eV { \__xjyutping_plain_han:n {#1} } \c_empty_tl
         \__xjyutping_lazy:N \l__xjyutping_reading_tl
         \bool_lazy_and:nnT \l__xjyutping_debug_bool
           { ! \tl_if_empty_p:N \l__xjyutping_reading_tl }
@@ -1045,7 +1063,7 @@
       { \cs_set_eq:NN \selectfont \pgf@selectfontorig }
     \fontsize {#2} { \f@baselineskip } \selectfont
     \__xjyutping_mode:
-    \__xjyutping_lookup:nn {#1} { }
+    \__xjyutping_lookup:eV { \__xjyutping_plain_han:n {#1} } \c_empty_tl
     \__xjyutping_lazy:N \l__xjyutping_reading_tl
     \bool_if:NT \l__xjyutping_debug_bool
       {
@@ -1218,7 +1236,12 @@
     \seq_remove_all:Nn \l__xjyutping_syl_seq { }
   }
 \cs_generate_variant:Nn \__xjyutping_split:n { e }
-\cs_new_protected:Npn \__xjyutping_set:nnn #1#2#3
+\cs_new_protected:Npn \__xjyutping_set:nnn #1
+  {
+    \exp_args:Ne \__xjyutping_set_plain:nnn
+      { \tl_map_function:nN {#1} \__xjyutping_plain_han:n }
+  }
+\cs_new_protected:Npn \__xjyutping_set_plain:nnn #1#2#3
   {
     \__xjyutping_split:n {#2}
     \int_compare:nNnTF { \tl_count:n {#1} } = { \seq_count:N \l__xjyutping_syl_seq }
@@ -1815,7 +1838,7 @@
           { \int_use:N \l__xjyutping_len_int }
         \cs_gset_nopar:cpe
           { xjp@r@ \int_use:N \l__xjyutping_ctx_int @ \int_use:N \l__xjyutping_len_int }
-          { \exp_not:V \l__xjyutping_tok_tl }
+          { \exp_args:NV \__xjyutping_plain_han:n \l__xjyutping_tok_tl }
         \cs_gset_nopar:cpe
           { xjp@n@ \int_use:N \l__xjyutping_ctx_int @ \int_use:N \l__xjyutping_len_int }
           { \int_use:N \l__xjyutping_count_int }

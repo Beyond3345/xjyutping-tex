@@ -38,6 +38,10 @@ written for the next maintainer, human or agent.
   ne1 and gam3.
 - After an `\input` inside a scope, the rest of the text was read in the
   script of the file instead of its own (`script=auto`).
+- Kangxi radicals (U+2F08 for 人, common in text copied from a PDF) and
+  compatibility ideographs (U+F900 to U+FAD9, U+2F800 to U+2FA1D) had no
+  reading. They are now read as the characters they stand for, alone and in
+  words, and count as those when the script is detected.
 
 ### Changed
 

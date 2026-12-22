@@ -37,7 +37,9 @@ Outputs:
                         character map, run-final readings
   xjyutping-words.def   (this repository) word readings, max word length
                         per final character
-  xjyutping-simp.def    (this repository) the data for simplified input:
+  xjyutping-simp.def    (this repository) what Kangxi radicals and
+                        compatibility ideographs stand for (read in every
+                        script mode), and the data for simplified input:
                         which traditional character a simplified one is read
                         as, the traditional-only characters, and the aliases
                         and rules of simplified mode (see "Simplified input"
@@ -674,6 +676,10 @@ SIMP_EXCLUDED = set('''
 # these traditional characters: 几 the small table is rare beside 幾 (高几 is
 # 高幾 far more often; 茶几 is a listed word and stays).
 SIMP_NO_PHRASES = '几'
+
+
+# Kangxi radicals and the two blocks of compatibility ideographs.
+COMPAT = range(0x2F00, 0x2FD6), range(0xF900, 0xFADA), range(0x2F800, 0x2FA1E)
 
 
 def is_han(c):
@@ -1317,6 +1323,10 @@ def main():
     # (up to \xjp@SQ) is needed in every script mode, the rest only when a
     # text may be simplified.
     folds = sorted(fold.items())
+    # Kangxi radicals and compatibility ideographs stand for other characters
+    # (the Python package works these out itself).
+    compat = [(c, t) for r in COMPAT for c in map(chr, r)
+              for t in [unicodedata.normalize('NFKC', c)] if t != c and (t in chars or t in fold)]
     with open(REPO / 'xjyutping-simp.def', 'w', encoding='utf8') as f:
         f.write('\n'.join(header[:3]) + '\n%% Sources: OpenCC character and phrase tables '
                 '(Apache-2.0), and the\n%%          sources of xjyutping-words.def.\n')
@@ -1324,6 +1334,8 @@ def main():
         for s, (t, cls) in folds:
             if cls == 'a':
                 f.write('\\xjp@SA %s%s;\n' % (s, t))
+        for c, t in compat:
+            f.write('\\xjp@SR %s%s;\n' % (c, t))
         f.write('\\xjp@SQ;\n')
         for s, (t, cls) in folds:
             if cls == 's':
