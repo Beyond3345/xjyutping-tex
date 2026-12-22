@@ -26,6 +26,19 @@ written for the next maintainer, human or agent.
 
 # Part I: Releases
 
+## [Unreleased]
+
+### Fixed
+
+- A variation selector (U+FE00 to U+FE0F, U+E0100 to U+E01EF) inside a word
+  split it, so 銀 with a selector before 行 read *haang4*; under LuaLaTeX a
+  zero-width space or joiner did the same. Neither ends a run now.
+
+### Changed
+
+- The manual and README say that a single character's reading set with
+  `\setjyutping` belongs to the character as typed.
+
 ## [2.0.1] - 2026-12-09
 
 ### Fixed

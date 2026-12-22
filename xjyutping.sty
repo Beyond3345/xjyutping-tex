@@ -1570,8 +1570,32 @@
           { \l__xjyutping_active_bool }
           { \cs_if_exist_p:c { xjp@c@ \l__xjyutping_tok_tl } }
           { \__xjyutping_han: }
-          { \__xjyutping_nonhan:n {#1} }
+          {
+            \__xjyutping_if_invisible:nTF {#1}
+              {
+                \sys_if_engine_luatex:T { \bool_set_true:N \l__xjyutping_gap_bool }
+                \__xjyutping_put:V \l__xjyutping_tok_tl
+              }
+              { \__xjyutping_nonhan:n {#1} }
+          }
       }
+  }
+% Variation selectors, zero-width spaces and joiners and the byte-order mark
+% do not end a run: 銀 with a variation selector before 行 is still 銀行.
+% XeTeX shapes a character with its variation selector, so nothing may come
+% between them there; LuaLaTeX needs the no-pad mark before punctuation.
+\prg_new_conditional:Npnn \__xjyutping_if_invisible:n #1 { TF }
+  {
+    \bool_lazy_and:nnTF
+      { \int_compare_p:nNn {#1} > { "200A } }
+      {
+        \int_compare_p:n { #1 <= "200D } ||
+        \int_compare_p:n { #1 = "2060 } ||
+        \int_compare_p:n { "FE00 <= #1 <= "FE0F } ||
+        \int_compare_p:n { #1 = "FEFF } ||
+        \int_compare_p:n { "E0100 <= #1 <= "E01EF }
+      }
+      { \prg_return_true: } { \prg_return_false: }
   }
 % A character that is not annotated.  Right after a command, a star belongs
 % to the command, [...] is an optional argument read as a run of its own and

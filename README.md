@@ -217,7 +217,8 @@ Section "Accuracy" written in simplified characters, 53 of 290 690 readings
 differ from those of the traditional text, and 20 of them are 只 read *zi2*
 where it is the measure word *zek3*. Set such a reading with `\setjyutping`
 or `\xjyutping`. A word set with `\setjyutping` is found in text of either
-script.
+script, while the reading of a single character belongs to that character as
+typed (a reading set for 們 does not change 们).
 
 With the package option `script=traditional` (or `traditional`), the data for
 simplified text is not loaded, which saves about 53 000 words of the memory
