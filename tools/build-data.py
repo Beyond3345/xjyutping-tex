@@ -445,6 +445,19 @@ CURATED_WORDS = {
     # wui2 and 腌肉 jim1 (its 醃豬肉 and 醃製 are jip3), and 締 is dai3 in 締結
     # as in its 締約 and 締盟
     '會戰': 'wui6 zin3', '締結': 'dai3 git3', '腌肉': 'jip3 juk6',
+    # 行 'shop, firm' is hong2 (words.hk, which has 米糧行 and 中資行, hence 糧行; rime has
+    # 車行, 琴行, 藥行 ...).  Shops that WenetSpeech-Yue or the frequency list
+    # of rime names, one by one: in 花行, 魚行, 書行, 水果行 and 當行 the
+    # transcripts nearly always have 'walk' or 行業, 行為 (蔡金花行入, 執書行頭)
+    **{w: r + ' hong2' for w, r in {
+        '金行': 'gam1', '錶行': 'biu1', '手錶行': 'sau2 biu1', '鐘錶行': 'zung1 biu1', '米行': 'mai5',
+        '糧行': 'loeng4', '米糧行': 'mai5 loeng4', '布行': 'bou3', '五金行': 'ng5 gam1',
+        '地產行': 'dei6 caan2', '電器行': 'din6 hei3', '樂器行': 'ngok6 hei3',
+        '唱片行': 'coeng3 pin2', '典當行': 'din2 dong3', '中資行': 'zung1 zi1'}.items()},
+    # guards for them: 行 'walk' after a name in -金 or -布, and the proverb
+    # 食鹽多過你食米，行橋多過你行路
+    '程咬金': 'cing4 ngaau5 gam1', '呂布': 'leoi5 bou3', '哥倫布': 'go1 leon4 bou3',
+    '食米': 'sik6 mai5',
 }
 
 # Words of CC-Canto and the CC-CEDICT Cantonese readings that are not added

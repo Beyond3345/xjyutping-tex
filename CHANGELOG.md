@@ -42,6 +42,11 @@ written for the next maintainer, human or agent.
   compatibility ideographs (U+F900 to U+FAD9, U+2F800 to U+2FA1D) had no
   reading. They are now read as the characters they stand for, alone and in
   words, and count as those when the script is detected.
+- 行 "shop, firm" is hong2 in 金行, 錶行, 手錶行, 鐘錶行, 米行, 布行, 五金行,
+  地產行, 電器行, 樂器行, 唱片行, 典當行 and 中資行, which were read haang4,
+  and in 糧行, which was hong4 (words.hk; 車行 and 藥行 were right before).
+  花行, 魚行, 書行 and 水果行 stay haang4: in transcripts of speech 行 after
+  these is nearly always "walk".
 
 ### Changed
 
