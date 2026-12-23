@@ -23,7 +23,7 @@
       later, MiKTeX updated in 2022 or later).}%
     \endinput
   }
-\ProvidesExplPackage{xjyutping}{2026-12-09}{2.0.1}
+\ProvidesExplPackage{xjyutping}{2026-12-23}{2.0.2}
   {Add Jyutping to Chinese characters, traditional or simplified}
 
 \msg_new:nnn { xjyutping } { engine }
@@ -37,6 +37,12 @@
   {
     The~package~option~`script=traditional'~left~out~the~data~for~
     simplified~text:~the~script~stays~traditional.
+  }
+\msg_new:nnn { xjyutping } { late }
+  {
+    The~options~`lazy'~and~`script'~came~too~late~\msg_line_context:.~The~
+    enclosing~jyutpingscope~or~\token_to_str:N \xjyutping *~has~already~chosen~
+    the~readings~of~this~text:~give~the~option~to~that~one.
   }
 % Under XeLaTeX xeCJK passes every Chinese character to a hook that builds
 % its cell.  Under LuaLaTeX the cells are built by xjyutping.lua after
@@ -97,8 +103,32 @@
   }
 % The package options are read here: the data loaded below depends on script.
 \ProcessKeyOptions [ xjyutping ]
+% \l__xjyutping_late_bool: these options changed lazy or script inside a
+% scope, whose text has been read already.
+\bool_new:N \l__xjyutping_enable_bool
+\bool_new:N \l__xjyutping_late_bool
+\tl_new:N \l__xjyutping_was_tl
+\cs_new_protected:Npn \__xjyutping_keys:n #1
+  {
+    \tl_set:Ne \l__xjyutping_was_tl { \l__xjyutping_lazy_tl / \l__xjyutping_script_tl }
+    \keys_set:nn { xjyutping } {#1}
+    \bool_set:Nn \l__xjyutping_late_bool
+      {
+        \l__xjyutping_enable_bool &&
+        ! \str_if_eq_p:ee { \l__xjyutping_was_tl }
+            { \l__xjyutping_lazy_tl / \l__xjyutping_script_tl }
+      }
+  }
+\cs_new_protected:Npn \__xjyutping_late:
+  {
+    \bool_if:NT \l__xjyutping_late_bool
+      {
+        \msg_warning:nn { xjyutping } { late }
+        \bool_set_false:N \l__xjyutping_late_bool
+      }
+  }
 \NewDocumentCommand \xjyutpingsetup { m }
-  { \keys_set:nn { xjyutping } {#1} \__xjyutping_lua_resnap: }
+  { \__xjyutping_keys:n {#1} \__xjyutping_late: \__xjyutping_lua_resnap: }
 
 % ---------------------------------------------------------------------------
 % Data.  \xjp@c@<char>: default reading.  \xjp@m@<char>: the other readings
@@ -132,6 +162,9 @@
 % character for the rest of the package.  \xjp@ss@<char>: the same for a
 % character that is read as another one in simplified text only.
 % \xjp@st@<char>: exists for a character of traditional script only.
+% \xjp@sr@<char>: the character that a Kangxi radical (U+2F08 for 人) or a
+% compatibility ideograph stands for; it is taken for that one before
+% anything is looked up (\__xjyutping_plain_han:n), and also gets a \xjp@c@.
 % \xjp@sw@<word>: <cost>,<readings> of an alias, a spelling that simplified
 % text is looked up under before the word list (then also \xjp@usw@<word>
 % for a user's word).  \xjp@sp@<prev><char> and \xjp@sn@<char><next>: the
@@ -146,6 +179,11 @@
 \cs_new_protected:cpn { xjp@SA } #1#2;
   {
     \cs_gset_nopar:cpn { xjp@sa@ #1 } {#2}
+    \cs_gset_eq:cc { xjp@c@ #1 } { xjp@c@ #2 }
+  }
+\cs_new_protected:cpn { xjp@SR } #1#2;
+  {
+    \cs_gset_nopar:cpn { xjp@sr@ #1 } {#2}
     \cs_gset_eq:cc { xjp@c@ #1 } { xjp@c@ #2 }
   }
 \cs_new_protected:cpn { xjp@SS } #1#2; { \cs_gset_nopar:cpn { xjp@ss@ #1 } {#2} }
@@ -182,7 +220,6 @@
 % ---------------------------------------------------------------------------
 % Variables
 % ---------------------------------------------------------------------------
-\bool_new:N \l__xjyutping_enable_bool
 \bool_new:N \l__xjyutping_scope_bool
 \bool_new:N \l__xjyutping_active_bool
 \bool_new:N \l__xjyutping_space_bool
@@ -765,6 +802,8 @@
 % the .aux file.
 \bool_new:N \l__xjyutping_simp_bool
 \bool_new:N \g__xjyutping_simp_bool
+\cs_new:Npn \__xjyutping_plain_han:n #1
+  { \cs_if_exist_use:cF { xjp@sr@ #1 } { \exp_not:n {#1} } }
 \cs_new:Npn \__xjyutping_fold_a:n #1
   { \cs_if_exist_use:cF { xjp@sa@ #1 } { \exp_not:n {#1} } }
 \cs_new:Npn \__xjyutping_fold_s:n #1
@@ -822,7 +861,15 @@
 \cs_new:Npn \__xjyutping_evidence:N #1
   {
     \cs_if_exist:cTF { xjp@sa@ #1 }
-      { + 1 } { \cs_if_exist:cT { xjp@st@ #1 } { - 1 } }
+      { + 1 }
+      {
+        \cs_if_exist:cTF { xjp@st@ #1 }
+          { - 1 }
+          {
+            \cs_if_exist:cT { xjp@sr@ #1 }
+              { \exp_args:Nv \__xjyutping_evidence:N { xjp@sr@ #1 } }
+          }
+      }
   }
 
 % Default reading of a character standing alone; #2 is f at the end of a
@@ -913,7 +960,7 @@
     \tl_if_empty:NTF \g__xjyutping_mark_tl
       {
         \__xjyutping_mode:
-        \__xjyutping_lookup:nn {#1} { }
+        \__xjyutping_lookup:eV { \__xjyutping_plain_han:n {#1} } \c_empty_tl
         \__xjyutping_lazy:N \l__xjyutping_reading_tl
         \bool_lazy_and:nnT \l__xjyutping_debug_bool
           { ! \tl_if_empty_p:N \l__xjyutping_reading_tl }
@@ -1016,7 +1063,7 @@
       { \cs_set_eq:NN \selectfont \pgf@selectfontorig }
     \fontsize {#2} { \f@baselineskip } \selectfont
     \__xjyutping_mode:
-    \__xjyutping_lookup:nn {#1} { }
+    \__xjyutping_lookup:eV { \__xjyutping_plain_han:n {#1} } \c_empty_tl
     \__xjyutping_lazy:N \l__xjyutping_reading_tl
     \bool_if:NT \l__xjyutping_debug_bool
       {
@@ -1189,7 +1236,12 @@
     \seq_remove_all:Nn \l__xjyutping_syl_seq { }
   }
 \cs_generate_variant:Nn \__xjyutping_split:n { e }
-\cs_new_protected:Npn \__xjyutping_set:nnn #1#2#3
+\cs_new_protected:Npn \__xjyutping_set:nnn #1
+  {
+    \exp_args:Ne \__xjyutping_set_plain:nnn
+      { \tl_map_function:nN {#1} \__xjyutping_plain_han:n }
+  }
+\cs_new_protected:Npn \__xjyutping_set_plain:nnn #1#2#3
   {
     \__xjyutping_split:n {#2}
     \int_compare:nNnTF { \tl_count:n {#1} } = { \seq_count:N \l__xjyutping_syl_seq }
@@ -1570,8 +1622,32 @@
           { \l__xjyutping_active_bool }
           { \cs_if_exist_p:c { xjp@c@ \l__xjyutping_tok_tl } }
           { \__xjyutping_han: }
-          { \__xjyutping_nonhan:n {#1} }
+          {
+            \__xjyutping_if_invisible:nTF {#1}
+              {
+                \sys_if_engine_luatex:T { \bool_set_true:N \l__xjyutping_gap_bool }
+                \__xjyutping_put:V \l__xjyutping_tok_tl
+              }
+              { \__xjyutping_nonhan:n {#1} }
+          }
       }
+  }
+% Variation selectors, zero-width spaces and joiners and the byte-order mark
+% do not end a run: 銀 with a variation selector before 行 is still 銀行.
+% XeTeX shapes a character with its variation selector, so nothing may come
+% between them there; LuaLaTeX needs the no-pad mark before punctuation.
+\prg_new_conditional:Npnn \__xjyutping_if_invisible:n #1 { TF }
+  {
+    \bool_lazy_and:nnTF
+      { \int_compare_p:nNn {#1} > { "200A } }
+      {
+        \int_compare_p:n { #1 <= "200D } ||
+        \int_compare_p:n { #1 = "2060 } ||
+        \int_compare_p:n { "FE00 <= #1 <= "FE0F } ||
+        \int_compare_p:n { #1 = "FEFF } ||
+        \int_compare_p:n { "E0100 <= #1 <= "E01EF }
+      }
+      { \prg_return_true: } { \prg_return_false: }
   }
 % A character that is not annotated.  Right after a command, a star belongs
 % to the command, [...] is an optional argument read as a run of its own and
@@ -1762,7 +1838,7 @@
           { \int_use:N \l__xjyutping_len_int }
         \cs_gset_nopar:cpe
           { xjp@r@ \int_use:N \l__xjyutping_ctx_int @ \int_use:N \l__xjyutping_len_int }
-          { \exp_not:V \l__xjyutping_tok_tl }
+          { \exp_args:NV \__xjyutping_plain_han:n \l__xjyutping_tok_tl }
         \cs_gset_nopar:cpe
           { xjp@n@ \int_use:N \l__xjyutping_ctx_int @ \int_use:N \l__xjyutping_len_int }
           { \int_use:N \l__xjyutping_count_int }
@@ -1803,6 +1879,7 @@
   {
     \int_compare:nNnTF \l__xjyutping_pass_int = 1
       {
+        \__xjyutping_late:
         \__xjyutping_flush:
         \__xjyutping_measure:e
           { \exp_args:NV \__xjyutping_mark_reading:N \l__xjyutping_tok_tl }
@@ -2070,13 +2147,19 @@
       {
         \file_get:nnN {#1} { } \l__xjyutping_out_tl
         \__xjyutping_split_pars:NV \l__xjyutping_file_tl \l__xjyutping_out_tl
-        \int_compare:nNnT \l__xjyutping_pass_int = 1
-          { \__xjyutping_judge:N \l__xjyutping_file_tl }
         \use:e
           {
+            \int_compare:nNnT \l__xjyutping_pass_int = 1
+              { \__xjyutping_judge:N \exp_not:N \l__xjyutping_file_tl }
             \exp_not:N \__xjyutping_walk_file:nn
               { \exp_not:V \l__xjyutping_file_tl }
               { \int_use:N \l__xjyutping_par_int }
+            \__xjyutping_script_back:N
+              \bool_if:NTF \l__xjyutping_simp_bool
+                { \exp_not:N \c_true_bool } { \exp_not:N \c_false_bool }
+            \bool_if:NTF \g__xjyutping_simp_bool
+              { \bool_gset_true:N } { \bool_gset_false:N }
+              \exp_not:N \g__xjyutping_simp_bool
           }
       }
       { \__xjyutping_put:n { \input {#1} } }
@@ -2112,7 +2195,17 @@
       }
       { \prg_return_false: }
   }
-% The first paragraph of the file carries on the current one.
+% The first paragraph of the file carries on the current one.  After the
+% file the text around the \input has its own script again; a run that is
+% still open is of the file, if the scripts differ.
+\cs_new_protected:Npn \__xjyutping_script_back:N #1
+  {
+    \bool_xor:nnT { \l__xjyutping_simp_bool } {#1}
+      {
+        \__xjyutping_flush:
+        \bool_set_eq:NN \l__xjyutping_simp_bool #1
+      }
+  }
 \cs_new_protected:Npn \__xjyutping_walk_file:nn #1#2
   {
     \int_zero:N \l__xjyutping_par_int
@@ -2537,7 +2630,7 @@
 \int_new:N \l__xjyutping_nest_int
 \NewDocumentEnvironment { jyutpingscope } { O { } }
   {
-    \keys_set:nn { xjyutping } {#1}
+    \__xjyutping_keys:n {#1}
     \str_if_eq:VnF \l__xjyutping_align_tl { justify } { \par }
     \__xjyutping_baselineskip:
     \__xjyutping_align:
@@ -2633,7 +2726,7 @@
       { \IfBooleanTF {#1} {#3} { #3 \use_none:n } } % in running heads
       {
         \group_begin:
-        \keys_set:nn { xjyutping } {#2}
+        \__xjyutping_keys:n {#2}
         \IfBooleanTF {#1}
           {
             \__xjyutping_prepare:n {#3}

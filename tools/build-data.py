@@ -37,7 +37,9 @@ Outputs:
                         character map, run-final readings
   xjyutping-words.def   (this repository) word readings, max word length
                         per final character
-  xjyutping-simp.def    (this repository) the data for simplified input:
+  xjyutping-simp.def    (this repository) what Kangxi radicals and
+                        compatibility ideographs stand for (read in every
+                        script mode), and the data for simplified input:
                         which traditional character a simplified one is read
                         as, the traditional-only characters, and the aliases
                         and rules of simplified mode (see "Simplified input"
@@ -71,7 +73,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent     # xjyutping-tex
 ROOT = REPO.parent / 'jyutData'                            # the sources
 PY_DATA = REPO.parent / 'xjyutping-py' / 'src' / 'xjyutping' / 'data'
 SYL = re.compile(r'^[a-z]+[1-6]$')
-VERSION = '2026/12/09 v2.0.1'
+VERSION = '2026/12/23 v2.0.2'
 
 # Standalone default readings.  The first block settles characters that
 # rime-cantonese leaves undecided (every reading has the same weight); the
@@ -84,14 +86,12 @@ CURATED_DEFAULTS = {
     '行': 'haang4', # 行去 (walk); 銀行/行為 come from the word list
     '料': 'liu2',   # 有料, 材料 via words
     '咪': 'mai6',   # 咪係囉
-    '咯': 'lok3',
     '率': 'leot2',
     '刊': 'hon2',
     '撈': 'lou1',
     '彙': 'wui6',
     '嗎': 'maa3',
     '嘎': 'gaa4',
-    '咧': 'le4',
     '量': 'loeng6', # 廢物量, 交易量; the verb 量 comes from words
 
     '返': 'faan1',  # 得返, 返中環; literary 往返/返回 are words
@@ -144,13 +144,16 @@ CURATED_DEFAULTS = {
 # 呢點解).  Longer patterns win.  These never change how a run is split.
 DEMONSTRATIVE_BEFORE = ('個啲度處邊便陣排次種類樣件份位間條隻只片方盞道張本部架首篇段句班'
                         '群羣批堆對雙套款場屆期年晚日餐杯碗碟盒包樽罐粒顆枝支把塊'
-                        '單封座棟幢層區副門項點課科頁輛棵匹趟番下刻頭一兩三四五六七'
+                        '單封座棟幢層區副門項點課科頁輛棵匹趟番頂下刻頭一兩三四五六七'
                         '八九十百千幾')
 PARTICLE_BEFORE = ['一定', '一齊', '一直', '一係', '一路', '一早', '一般', '一向',
                    '一樣', '一起', '點解', '點樣', '點知', '本來', '本身', '下次',
                    '下晝', '下個', '下一', '對你', '對我', '對佢', '對於', '包括',
                    '頭先', '日日', '邊個', '只係', '只要', '只有', '只不過',
-                   '方便', '片刻']
+                   '方便', '片刻',
+                   # 頂 'hold out, push against' and 頂多, 頂籠 'at most', 頂級, not the
+                   # classifier of 呢頂帽 (WenetSpeech-Yue: 佢呢頂唔順, 呢頂多)
+                   *('頂' + c for c in '唔住得咗佢你到多籠級尖硬層禮心')]
 # 下 alone is haa5 (see CURATED_DEFAULTS) but 'next, lower' before these;
 # 咁 is gam3 'so' before an adjective, but gam2 'like this, then' at the
 # end of a run (see CURATED_FINALS), before a particle or a filler, and
@@ -178,11 +181,13 @@ DAUGHTER_BEFORE = '啊呀喎㗎囉啦喇咩呢吖嚟來都會係就又有喺讀�
 CURATED_NEXT = {**{d + c: 'ni1' for d in '呢哩' for c in DEMONSTRATIVE_BEFORE},
                 # at most two characters after 呢: the readers look no further
                 **{'呢' + w[:2]: 'ne1' for w in PARTICLE_BEFORE},
-                '上晒': 'soeng5', '零蚊': 'leng4', '零鐘': 'leng4', '下噉': 'haa5', '正啊': 'zeng3',
+                '上晒': 'soeng5', '零蚊': 'leng4', '零鐘': 'leng4', '零月': 'leng4', '下噉': 'haa5', '正啊': 'zeng3',
                 '來嘅': 'lai4', '來㗎': 'lai4', '畫一': 'waak6', '畫個': 'waak6',
                 '咁不如': 'gam2', '請嘅': 'ceng2', '請嚟': 'ceng2', '請飲': 'ceng2',
                 '請食': 'ceng2', '請我': 'ceng2', '請佢': 'ceng2', '請人': 'ceng2',
                 '為佢': 'wai6', '為你': 'wai6', '為我': 'wai6', '上得': 'soeng5',
+                # the classifier 頂 of sedan chairs and hats, as in 頂帽
+                **{'頂' + c: 'deng2' for c in '轎草竹綠烏皇紫'},
                 '朝下': 'ciu4', '朝上': 'ciu4', '朝向': 'ciu4', '朝住': 'ciu4',
                 **{'平' + c: 'peng4' for c in '囉啦喎㗎呀啊咗少'},
                 '當佢係': 'dong3', '當我係': 'dong3', '當你係': 'dong3',
@@ -322,6 +327,10 @@ CURATED_WORDS = {
     '係人都會': 'hai6 jan4 dou1 wui5', '國際都會': 'gwok3 zai3 dou1 wui6',
     '都會區': 'dou1 wui6 keoi1', '係呢': 'hai6 ne1',
     '呢就': 'ne1 zau6', '呢都': 'ne1 dou1', '呢又': 'ne1 jau6',
+    # rime has le1 (the particle) in 呢趟 'this trip' and gam3 in 咁呢 and 咁又,
+    # against CURATED_NEXT; HKCanCor, which writes gam2 as 噉, has 噉呢 145
+    # times and 噉又 52 times, and never 咁呢 or 咁又
+    '呢趟': 'ni1 tong3', '咁呢': 'gam2 ne1', '咁又': 'gam2 jau6',
     # 1.5.0: 重 'heavy' now that 重 alone is zung6; 上 in the tone names and
     # as the verb 'put on, serve'; 判斷 'judge' is dyun3 (dyun6 is 'break');
     # the MTR lines read 綫 sin3 (鐵綫 'wire' would take them otherwise)
@@ -373,7 +382,7 @@ CURATED_WORDS = {
     '為求': 'wai6 kau4', '為方便': 'wai6 fong1 bin6', '為保護': 'wai6 bou2 wu6',
     '平機票': 'peng4 gei1 piu3', '平過': 'peng4 gwo3', '幾平': 'gei2 peng4',
     '麻雀': 'maa4 zoek2', '打麻雀': 'daa2 maa4 zoek2', '度來度去': 'dok6 loi4 dok6 heoi3',
-    '生死': 'saang1 sei2', '呢位': 'ni1 wai2', '嗰位': 'go2 wai2',
+    '呢位': 'ni1 wai2', '嗰位': 'go2 wai2',
     '上嚟講': 'soeng6 lai4 gong2', '上過': 'soeng5 gwo3', '上巴士': 'soeng5 baa1 si2',
     '重重覆覆': 'cung4 cung4 fuk1 fuk1', '生字': 'saang1 zi6', '人物': 'jan4 mat6',
     '處理': 'cyu5 lei5', '宿舍': 'suk1 se3', '孫悟空': 'syun1 ng6 hung1',
@@ -441,6 +450,56 @@ CURATED_WORDS = {
     # wui2 and 腌肉 jim1 (its 醃豬肉 and 醃製 are jip3), and 締 is dai3 in 締結
     # as in its 締約 and 締盟
     '會戰': 'wui6 zin3', '締結': 'dai3 git3', '腌肉': 'jip3 juk6',
+    # 行 'shop, firm' is hong2 (words.hk, which has 米糧行 and 中資行, hence 糧行; rime has
+    # 車行, 琴行, 藥行 ...).  Shops that WenetSpeech-Yue or the frequency list
+    # of rime names, one by one: in 花行, 魚行, 書行, 水果行 and 當行 the
+    # transcripts nearly always have 'walk' or 行業, 行為 (蔡金花行入, 執書行頭)
+    **{w: r + ' hong2' for w, r in {
+        '金行': 'gam1', '錶行': 'biu1', '手錶行': 'sau2 biu1', '鐘錶行': 'zung1 biu1', '米行': 'mai5',
+        '糧行': 'loeng4', '米糧行': 'mai5 loeng4', '布行': 'bou3', '五金行': 'ng5 gam1',
+        '地產行': 'dei6 caan2', '電器行': 'din6 hei3', '樂器行': 'ngok6 hei3',
+        '唱片行': 'coeng3 pin2', '典當行': 'din2 dong3', '中資行': 'zung1 zi1'}.items()},
+    # guards for them: 行 'walk' after a name in -金 or -布, and the proverb
+    # 食鹽多過你食米，行橋多過你行路
+    '程咬金': 'cing4 ngaau5 gam1', '呂布': 'leoi5 bou3', '哥倫布': 'go1 leon4 bou3',
+    '食米': 'sik6 mai5',
+    # 將 'general' in 上將 and 中將 (zoeng3 in the CC-CEDICT readings).  Not as
+    # words of two characters: 歷史上將, 牀上將 and 過程中將 'in ... will' would
+    # take them (about half of the uses in WenetSpeech-Yue that no word here
+    # covers).  上將軍 is zoeng1 there, as 大將軍 is
+    **{w + '上將': r + ' soeng6 zoeng3' for w, r in {
+        '海軍': 'hoi2 gwan1', '陸軍': 'luk6 gwan1', '空軍': 'hung1 gwan1', '美軍': 'mei5 gwan1',
+        '一級': 'jat1 kap1', '二級': 'ji6 kap1', '五星': 'ng5 sing1', '五虎': 'ng5 fu2',
+        '天策': 'tin1 caak3', '天朝': 'tin1 ciu4', '頭等': 'tau4 dang2', '員': 'jyun4',
+        '一位': 'jat1 wai6', '兩位': 'loeng5 wai6', '呢位': 'ni1 wai2', '嗰位': 'go2 wai2',
+        '一個': 'jat1 go3', '兩個': 'loeng5 go3', '呢個': 'ni1 go3', '嗰個': 'go2 go3', '邊個': 'bin1 go3',
+        '名': 'ming4', '嘅': 'ge3', '做': 'zou6', '為': 'wai4', '取': 'ceoi2', '國': 'gwok3'}.items()},
+    **{w + '中將': r + ' zung1 zoeng3' for w, r in {
+        '海軍': 'hoi2 gwan1', '陸軍': 'luk6 gwan1', '空軍': 'hung1 gwan1', '日軍': 'jat6 gwan1',
+        '一位': 'jat1 wai6', '呢位': 'ni1 wai2', '嘅': 'ge3', '做': 'zou6', '係': 'hai6',
+        '身為': 'san1 wai4'}.items()},
+    '上將軍': 'soeng6 zoeng1 gwan1',
+    '鎮長': 'zan3 zoeng2',      # the CC-CEDICT readings; rime has 村長 zoeng2
+    # 邊樹 'where' is syu3, but these are trees (河邊樹 and 山邊樹 are read so
+    # already; 窗邊樹 and 江邊樹 are 'at the window, at the river')
+    '路邊樹': 'lou6 bin1 syu6', '池邊樹': 'ci4 bin1 syu6', '湖邊樹': 'wu4 bin1 syu6',
+    '溪邊樹': 'kai1 bin1 syu6',
+    # 零 'and some' is leng4, as in 零蚊 and 零月 (CURATED_NEXT): HKCanCor has
+    # it in 十零日, 十零蚊, 百零歲 and 百零萬 (and ling4 in 十零度).  Not a rule
+    # for 零歲, which is also 'aged 0'
+    '十零': 'sap6 leng4', '幾十零': 'gei2 sap6 leng4',
+    **{n + '十零': r + ' sap6 leng4' for n, r in zip('二三四五六七八九', (
+        'ji6', 'saam1', 'sei3', 'ng5', 'luk6', 'cat1', 'baat3', 'gau2'))},
+    '廿零歲': 'jaa6 leng4 seoi3', '卅零歲': 'saa1 leng4 seoi3', '百零歲': 'baak3 leng4 seoi3',
+    '百零萬': 'baak3 leng4 maan6',
+    # words the filter below refuses, or that the sources spell otherwise or
+    # only have inside others: 房門 and 喪志 (CC-CEDICT readings), 什錦
+    # (ToJyutping), 撥扇 (CC-Canto), 冚被, 欖核, 疋布 and 揸咪 (rime, as 𢫏被 and
+    # 欖覈 and in 一疋布咁長 and 揸住支咪).  Left out: 桃核 (hat6 in the 2004
+    # dictionary), 度計 (nearly always 喺度|計 or 溫度計) and 咪箱 (in no source)
+    '房門': 'fong2 mun4', '房門口': 'fong2 mun4 hau2', '冚被': 'kam2 pei5', '喪志': 'song3 zi3',
+    '什錦': 'zaap6 gam2', '撥扇': 'put3 sin3', '欖核': 'laam2 wat6', '橄欖核': 'gaam3 laam2 wat6',
+    '揸咪': 'zaa1 mai1', '疋布': 'pat1 bou3',
 }
 
 # Words of CC-Canto and the CC-CEDICT Cantonese readings that are not added
@@ -610,7 +669,7 @@ SIMP_EXTRA = {'噶': '㗎'}
 #    間, 個, 啲, 吉, 封 and before 度, 仔) gets 10 more verbs than this and
 #    loses 12 shops there and 9 on the corpora.
 SIMP_PREV = {
-    **{c + '只': 'zek3' for c in '一二兩三四五六七八九十百千萬幾半呢嗰哩邊每成整咗細多住到將'},
+    **{c + '只': 'zek3' for c in '一二兩三四五六七八九十百千萬幾半零呢嗰哩邊每成整咗細多住到將'},
     '張臺': 'toi2', '圍臺': 'toi2', '套折': 'zip3',
     '一舖': 'pou1', '兩舖': 'pou1', '幾舖': 'pou1',
 }
@@ -672,6 +731,10 @@ SIMP_EXCLUDED = set('''
 # these traditional characters: 几 the small table is rare beside 幾 (高几 is
 # 高幾 far more often; 茶几 is a listed word and stays).
 SIMP_NO_PHRASES = '几'
+
+
+# Kangxi radicals and the two blocks of compatibility ideographs.
+COMPAT = range(0x2F00, 0x2FD6), range(0xF900, 0xFADA), range(0x2F800, 0x2FA1E)
 
 
 def is_han(c):
@@ -1315,6 +1378,10 @@ def main():
     # (up to \xjp@SQ) is needed in every script mode, the rest only when a
     # text may be simplified.
     folds = sorted(fold.items())
+    # Kangxi radicals and compatibility ideographs stand for other characters
+    # (the Python package works these out itself).
+    compat = [(c, t) for r in COMPAT for c in map(chr, r)
+              for t in [unicodedata.normalize('NFKC', c)] if t != c and (t in chars or t in fold)]
     with open(REPO / 'xjyutping-simp.def', 'w', encoding='utf8') as f:
         f.write('\n'.join(header[:3]) + '\n%% Sources: OpenCC character and phrase tables '
                 '(Apache-2.0), and the\n%%          sources of xjyutping-words.def.\n')
@@ -1322,6 +1389,8 @@ def main():
         for s, (t, cls) in folds:
             if cls == 'a':
                 f.write('\\xjp@SA %s%s;\n' % (s, t))
+        for c, t in compat:
+            f.write('\\xjp@SR %s%s;\n' % (c, t))
         f.write('\\xjp@SQ;\n')
         for s, (t, cls) in folds:
             if cls == 's':

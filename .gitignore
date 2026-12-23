@@ -13,3 +13,4 @@ __pycache__/
 tests/*.pdf
 tests/*.png
 tests/*.readings
+tests/*-part.tex

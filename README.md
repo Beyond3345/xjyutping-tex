@@ -1,6 +1,6 @@
 # xjyutping (LaTeX)
 
-Version 2.0.1 (2026-12-09). Versions follow
+Version 2.0.2 (2026-12-23). Versions follow
 [Semantic Versioning](https://semver.org), and the history of the project is
 kept in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -95,6 +95,11 @@ conditional settings should be kept outside the scope.
 In the debug log, `w` marks a word, `u` a reading you set, `m` a guessed
 reading (with the other readings in brackets) and `s` a character with only
 one reading.
+
+The readings of a scope are chosen when it is read, so `lazy` and `script`
+must be given to the scope itself. An `\xjyutpingsetup` inside the scope, or
+the options of a scope nested in it, come too late for them and give a
+warning. An `\xjyutping*[lazy]{…}` inside a scope works.
 
 ## Fancy tones
 
@@ -217,7 +222,8 @@ Section "Accuracy" written in simplified characters, 53 of 290 690 readings
 differ from those of the traditional text, and 20 of them are 只 read *zi2*
 where it is the measure word *zek3*. Set such a reading with `\setjyutping`
 or `\xjyutping`. A word set with `\setjyutping` is found in text of either
-script.
+script, while the reading of a single character belongs to that character as
+typed (a reading set for 們 does not change 们).
 
 With the package option `script=traditional` (or `traditional`), the data for
 simplified text is not loaded, which saves about 53 000 words of the memory
@@ -288,7 +294,7 @@ data.
 The readings are stored in `xjyutping-chars.def` (27 508 characters) and
 `xjyutping-words.def` (about 104 000 words, with how often each is used),
 while `xjyutping-simp.def` holds the traditional form of 3 544 simplified
-characters, 2 755 simplified spellings of words and 102 rules for characters
+characters, 2 753 simplified spellings of words and 103 rules for characters
 standing alone. They
 are built by `tools/build-data.py` from six sources, which
 `tools/fetch-sources.sh` downloads,
@@ -333,7 +339,22 @@ sentence-final particles and interjections, while ToJyutping 3.2.0 reads
 it reads 97.5% (79.0% in 1.4.0, 83.0% for ToJyutping). On fresh sentences of
 SpiCE, MagicHub and WenetSpeech-Yue, where the systems disagree, the reading
 of xjyutping was judged right in 95.3% of the cases (94.9% in 1.5.0), against
-60.7% for ToJyutping. Part II, Sections 10 and 11 of `CHANGELOG.md` describe the tests.
+60.7% for ToJyutping.
+
+On the [yue-g2p-benchmark](https://github.com/hon9kon9ize/yue-g2p-benchmark)
+of hon9kon9ize, which asks for the reading of one character in each of 2 128
+words and sentences, the Python package, which gives the same readings, read
+90.8% correctly, with a phoneme error rate of 3.0% (default settings, its
+development version of 2026-12-23, commit cc85935). The benchmark publishes 90.8% for
+ToJyutping, 83.8% for PyCantonese and 91.2% for the neural g2pW-Cantonese. We
+computed the score with our own implementation of its metric, which gives the
+published figures of ToJyutping when the word list of ToJyutping 3.2.0 is
+scored with it. A difference below about one percentage point is within the
+sampling error of a test of this size, and of the 195 characters counted as
+wrong, 31 had an expected reading that is in none of our sources. Some readings
+have been corrected since, and the score has not been measured again.
+
+Part II, Sections 10 and 11 of `CHANGELOG.md` describe the tests on the corpora.
 
 ## Testing
 

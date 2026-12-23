@@ -3,6 +3,9 @@
 % \xjyutping{..}{..} must keep its reading (the ruby is made wide with a
 % large ratio, so a changed reading changes the width), else the log has
 % "lazy-check: FAIL".
+\begin{filecontents*}[overwrite]{lazy-check-part.tex}
+这里们
+\end{filecontents*}
 \documentclass{article}
 \usepackage{iftex}
 \ifXeTeX\usepackage{xeCJK}\else\usepackage[fontset=none]{ctex}\fi
@@ -37,4 +40,18 @@
 
 \lazycheck{\xjyutping*[lazy=false,ratio=3,width=natural]{我國}}
   {\xjyutping[lazy=all,ratio=3,width=natural]{我國}{ngo5 gwok3}}
+% lazy given too late, to text that the outer scope has read: two warnings
+% (run-tests.sh counts them), and none for \xjyutping*, which reads its own
+\begin{jyutpingscope}
+我\xjyutping*[lazy]{我}\xjyutpingsetup{lazy}
+\begin{jyutpingscope}[lazy=all]
+國
+\end{jyutpingscope}
+\end{jyutpingscope}
+% a simplified file does not change the script of the text around it
+\begin{jyutpingscope}
+這個，里。\input{lazy-check-part}，里。
+
+里。
+\end{jyutpingscope}
 \end{document}

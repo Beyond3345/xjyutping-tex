@@ -49,6 +49,8 @@ for engine in xelatex lualatex; do
   grep -a '^xjyutping>' "$job.log" > "$job.readings"
   if grep -a '^lazy-check: FAIL' "$job.log" || ! diff -u lazy-check.expected "$job.readings"; then
     status=1
+  elif [ "$(grep -ac 'came too late' "$job.log")" != 2 ]; then
+    echo "$job: not two warnings of an option given too late"; status=1
   else
     echo "$job: lazy sounds ok"
   fi

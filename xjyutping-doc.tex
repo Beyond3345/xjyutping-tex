@@ -21,8 +21,8 @@
   {\end{Verbatim}\par\noindent\ignorespacesafterend}
 
 \title{\pkg{xjyutping}: Jyutping above Chinese characters}
-\author{Version 2.0.1}
-\date{9 December 2026}
+\author{Version 2.0.2}
+\date{23 December 2026}
 
 \begin{document}
 \maketitle
@@ -268,6 +268,13 @@ Key & Default & Meaning \\
 \bottomrule
 \end{tabular}
 
+\medskip\noindent
+The readings of a scope are chosen when it is read, so \texttt{lazy} and
+\texttt{script} must be given to the scope itself. An \cs{xjyutpingsetup}
+inside the scope, or the options of a scope nested in it, come too late for
+them and give a warning. An \verb|\xjyutping*[lazy]{...}| inside a scope
+works.
+
 \subsection{Cell width}
 
 With \texttt{width=auto}, every character in a block gets the same cell,
@@ -439,7 +446,9 @@ On the test corpora written in simplified characters, 53 of 290\,690
 readings differ from those of the traditional text, and 20 of them are 只
 read \emph{zi2} where it is the measure word. Such a reading can be set with
 \cs{setjyutping} or \cs{xjyutping} (Section~\ref{sec:choose}), and a word set
-with \cs{setjyutping} is found in text of either script.
+with \cs{setjyutping} is found in text of either script, while the reading
+of a single character belongs to that character as typed (a reading set for
+們 does not change 们).
 
 \subsection{Leaving the data out}
 
@@ -554,9 +563,9 @@ The readings come from five groups of sources, which
   the words, with rime-cantonese treated as authoritative,
 \item the word list of \pkg{ToJyutping} (BSD 2-Clause), which chooses
   between the readings that rime-cantonese gives a word, following Hong Kong
-  usage (公園 \emph{gung1 jyun2}), and adds 512 words,
+  usage (公園 \emph{gung1 jyun2}), and adds 508 words,
 \item CC-Canto and the Cantonese readings of CC-CEDICT (both CC~BY-SA~3.0, by
-  Pleco), as distributed with Jyut Dictionary, which add 2\,531 words, each
+  Pleco), as distributed with Jyut Dictionary, which add 2\,622 words, each
   only where it changes a reading and passes checks against rime-cantonese,
 \item the book data of 粵音資料集叢, which gives the readings of 640 rare
   characters that the others lack and
