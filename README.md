@@ -1,6 +1,6 @@
 # xjyutping (LaTeX)
 
-Version 2.0.1 (2026-12-09). Versions follow
+Version 2.0.2 (2026-12-23). Versions follow
 [Semantic Versioning](https://semver.org), and the history of the project is
 kept in [`CHANGELOG.md`](CHANGELOG.md).
 
