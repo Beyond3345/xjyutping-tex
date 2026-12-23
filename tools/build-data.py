@@ -144,13 +144,16 @@ CURATED_DEFAULTS = {
 # 呢點解).  Longer patterns win.  These never change how a run is split.
 DEMONSTRATIVE_BEFORE = ('個啲度處邊便陣排次種類樣件份位間條隻只片方盞道張本部架首篇段句班'
                         '群羣批堆對雙套款場屆期年晚日餐杯碗碟盒包樽罐粒顆枝支把塊'
-                        '單封座棟幢層區副門項點課科頁輛棵匹趟番下刻頭一兩三四五六七'
+                        '單封座棟幢層區副門項點課科頁輛棵匹趟番頂下刻頭一兩三四五六七'
                         '八九十百千幾')
 PARTICLE_BEFORE = ['一定', '一齊', '一直', '一係', '一路', '一早', '一般', '一向',
                    '一樣', '一起', '點解', '點樣', '點知', '本來', '本身', '下次',
                    '下晝', '下個', '下一', '對你', '對我', '對佢', '對於', '包括',
                    '頭先', '日日', '邊個', '只係', '只要', '只有', '只不過',
-                   '方便', '片刻']
+                   '方便', '片刻',
+                   # 頂 'hold out, push against' and 頂多, 頂籠 'at most', 頂級, not the
+                   # classifier of 呢頂帽 (WenetSpeech-Yue: 佢呢頂唔順, 呢頂多)
+                   *('頂' + c for c in '唔住得咗佢你到多籠級尖硬層禮心')]
 # 下 alone is haa5 (see CURATED_DEFAULTS) but 'next, lower' before these;
 # 咁 is gam3 'so' before an adjective, but gam2 'like this, then' at the
 # end of a run (see CURATED_FINALS), before a particle or a filler, and
@@ -178,11 +181,13 @@ DAUGHTER_BEFORE = '啊呀喎㗎囉啦喇咩呢吖嚟來都會係就又有喺讀�
 CURATED_NEXT = {**{d + c: 'ni1' for d in '呢哩' for c in DEMONSTRATIVE_BEFORE},
                 # at most two characters after 呢: the readers look no further
                 **{'呢' + w[:2]: 'ne1' for w in PARTICLE_BEFORE},
-                '上晒': 'soeng5', '零蚊': 'leng4', '零鐘': 'leng4', '下噉': 'haa5', '正啊': 'zeng3',
+                '上晒': 'soeng5', '零蚊': 'leng4', '零鐘': 'leng4', '零月': 'leng4', '下噉': 'haa5', '正啊': 'zeng3',
                 '來嘅': 'lai4', '來㗎': 'lai4', '畫一': 'waak6', '畫個': 'waak6',
                 '咁不如': 'gam2', '請嘅': 'ceng2', '請嚟': 'ceng2', '請飲': 'ceng2',
                 '請食': 'ceng2', '請我': 'ceng2', '請佢': 'ceng2', '請人': 'ceng2',
                 '為佢': 'wai6', '為你': 'wai6', '為我': 'wai6', '上得': 'soeng5',
+                # the classifier 頂 of sedan chairs and hats, as in 頂帽
+                **{'頂' + c: 'deng2' for c in '轎草竹綠烏皇紫'},
                 '朝下': 'ciu4', '朝上': 'ciu4', '朝向': 'ciu4', '朝住': 'ciu4',
                 **{'平' + c: 'peng4' for c in '囉啦喎㗎呀啊咗少'},
                 '當佢係': 'dong3', '當我係': 'dong3', '當你係': 'dong3',
@@ -458,6 +463,43 @@ CURATED_WORDS = {
     # 食鹽多過你食米，行橋多過你行路
     '程咬金': 'cing4 ngaau5 gam1', '呂布': 'leoi5 bou3', '哥倫布': 'go1 leon4 bou3',
     '食米': 'sik6 mai5',
+    # 將 'general' in 上將 and 中將 (zoeng3 in the CC-CEDICT readings).  Not as
+    # words of two characters: 歷史上將, 牀上將 and 過程中將 'in ... will' would
+    # take them (about half of the uses in WenetSpeech-Yue that no word here
+    # covers).  上將軍 is zoeng1 there, as 大將軍 is
+    **{w + '上將': r + ' soeng6 zoeng3' for w, r in {
+        '海軍': 'hoi2 gwan1', '陸軍': 'luk6 gwan1', '空軍': 'hung1 gwan1', '美軍': 'mei5 gwan1',
+        '一級': 'jat1 kap1', '二級': 'ji6 kap1', '五星': 'ng5 sing1', '五虎': 'ng5 fu2',
+        '天策': 'tin1 caak3', '天朝': 'tin1 ciu4', '頭等': 'tau4 dang2', '員': 'jyun4',
+        '一位': 'jat1 wai6', '兩位': 'loeng5 wai6', '呢位': 'ni1 wai2', '嗰位': 'go2 wai2',
+        '一個': 'jat1 go3', '兩個': 'loeng5 go3', '呢個': 'ni1 go3', '嗰個': 'go2 go3', '邊個': 'bin1 go3',
+        '名': 'ming4', '嘅': 'ge3', '做': 'zou6', '為': 'wai4', '取': 'ceoi2', '國': 'gwok3'}.items()},
+    **{w + '中將': r + ' zung1 zoeng3' for w, r in {
+        '海軍': 'hoi2 gwan1', '陸軍': 'luk6 gwan1', '空軍': 'hung1 gwan1', '日軍': 'jat6 gwan1',
+        '一位': 'jat1 wai6', '呢位': 'ni1 wai2', '嘅': 'ge3', '做': 'zou6', '係': 'hai6',
+        '身為': 'san1 wai4'}.items()},
+    '上將軍': 'soeng6 zoeng1 gwan1',
+    '鎮長': 'zan3 zoeng2',      # the CC-CEDICT readings; rime has 村長 zoeng2
+    # 邊樹 'where' is syu3, but these are trees (河邊樹 and 山邊樹 are read so
+    # already; 窗邊樹 and 江邊樹 are 'at the window, at the river')
+    '路邊樹': 'lou6 bin1 syu6', '池邊樹': 'ci4 bin1 syu6', '湖邊樹': 'wu4 bin1 syu6',
+    '溪邊樹': 'kai1 bin1 syu6',
+    # 零 'and some' is leng4, as in 零蚊 and 零月 (CURATED_NEXT): HKCanCor has
+    # it in 十零日, 十零蚊, 百零歲 and 百零萬 (and ling4 in 十零度).  Not a rule
+    # for 零歲, which is also 'aged 0'
+    '十零': 'sap6 leng4', '幾十零': 'gei2 sap6 leng4',
+    **{n + '十零': r + ' sap6 leng4' for n, r in zip('二三四五六七八九', (
+        'ji6', 'saam1', 'sei3', 'ng5', 'luk6', 'cat1', 'baat3', 'gau2'))},
+    '廿零歲': 'jaa6 leng4 seoi3', '卅零歲': 'saa1 leng4 seoi3', '百零歲': 'baak3 leng4 seoi3',
+    '百零萬': 'baak3 leng4 maan6',
+    # words the filter below refuses, or that the sources spell otherwise or
+    # only have inside others: 房門 and 喪志 (CC-CEDICT readings), 什錦
+    # (ToJyutping), 撥扇 (CC-Canto), 冚被, 欖核, 疋布 and 揸咪 (rime, as 𢫏被 and
+    # 欖覈 and in 一疋布咁長 and 揸住支咪).  Left out: 桃核 (hat6 in the 2004
+    # dictionary), 度計 (nearly always 喺度|計 or 溫度計) and 咪箱 (in no source)
+    '房門': 'fong2 mun4', '房門口': 'fong2 mun4 hau2', '冚被': 'kam2 pei5', '喪志': 'song3 zi3',
+    '什錦': 'zaap6 gam2', '撥扇': 'put3 sin3', '欖核': 'laam2 wat6', '橄欖核': 'gaam3 laam2 wat6',
+    '揸咪': 'zaa1 mai1', '疋布': 'pat1 bou3',
 }
 
 # Words of CC-Canto and the CC-CEDICT Cantonese readings that are not added
@@ -627,7 +669,7 @@ SIMP_EXTRA = {'噶': '㗎'}
 #    間, 個, 啲, 吉, 封 and before 度, 仔) gets 10 more verbs than this and
 #    loses 12 shops there and 9 on the corpora.
 SIMP_PREV = {
-    **{c + '只': 'zek3' for c in '一二兩三四五六七八九十百千萬幾半呢嗰哩邊每成整咗細多住到將'},
+    **{c + '只': 'zek3' for c in '一二兩三四五六七八九十百千萬幾半零呢嗰哩邊每成整咗細多住到將'},
     '張臺': 'toi2', '圍臺': 'toi2', '套折': 'zip3',
     '一舖': 'pou1', '兩舖': 'pou1', '幾舖': 'pou1',
 }

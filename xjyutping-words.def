@@ -229,12 +229,15 @@
 \xjp@W 一件還一件=jat1 gin6 waan4 jat1 gin6;
 \xjp@W 一件頭=jat1 gin6 tau2;
 \xjp@W 一份子=jat1 fan6 zi2;
+\xjp@W 一位上將=jat1 wai6 soeng6 zoeng3;
+\xjp@W 一位中將=jat1 wai6 zung1 zoeng3;
 \xjp@W 一併=jat1 ping3;
 \xjp@W 一來=jat1 loi4;
 \xjp@W 一來二去=jat1 loi4 ji6 heoi3;
 \xjp@W 一便=jat1 bin6;
 \xjp@W 一係=jat1 hai6;
 \xjp@W 一個=jat1 go3;
+\xjp@W 一個上將=jat1 go3 soeng6 zoeng3;
 \xjp@W 一個中國政策=jat1 go3 zung1 gwok3 zing3 caak3;
 \xjp@W 一個二個=jat1 go3 ji6 go3;
 \xjp@W 一個人=jat1 go3 jan4;
@@ -837,6 +840,7 @@
 \xjp@W 一系列=jat1 hai6 lit6;
 \xjp@W 一紙空文=jat1 zi2 hung1 man4;
 \xjp@W 一級=jat1 kap1;
+\xjp@W 一級上將=jat1 kap1 soeng6 zoeng3;
 \xjp@W 一級士官=jat1 kap1 si6 gun1;
 \xjp@W 一級方程式=jat1 kap1 fong1 cing4 sik1;
 \xjp@W 一級頭=jat1 kap1 tau4;
@@ -1137,6 +1141,7 @@
 \xjp@W 七十二行=cat1 sap6 ji6 hong4;
 \xjp@W 七十二變=cat1 sap6 ji6 bin3;
 \xjp@W 七十畝=cat1 sap6 mau5;
+\xjp@W 七十零=cat1 sap6 leng4;
 \xjp@W 七只牌=cat1 zek3 paai2;
 \xjp@W 七名=cat1 ming4;
 \xjp@W 七味粉=cat1 mei6 fan2;
@@ -1313,6 +1318,7 @@
 \xjp@W 三十八區=saam1 sap6 baat3 keoi1;
 \xjp@W 三十八度線=saam1 sap6 baat3 dou6 sin3;
 \xjp@W 三十六計=saam1 sap6 luk6 gai3;
+\xjp@W 三十零=saam1 sap6 leng4;
 \xjp@W 三千三=saam1 cin1 saam1;
 \xjp@W 三千秀髮=saam1 cin1 sau3 faat3;
 \xjp@W 三千里=saam1 cin1 lei5;
@@ -1713,6 +1719,7 @@
 \xjp@W 上官=soeng6 gun1;
 \xjp@W 上客=soeng5 haak3;
 \xjp@W 上家=soeng6 gaa1;
+\xjp@W 上將軍=soeng6 zoeng1 gwan1;
 \xjp@W 上尉軍官=soeng6 wai3 gwan1 gun1;
 \xjp@W 上屋搬下屋=soeng6 uk1 bun1 haa6 uk1;
 \xjp@W 上層=soeng6 cang4;
@@ -3938,6 +3945,7 @@
 \xjp@W 九分之一=gau2 fan6 zi1 jat1;
 \xjp@W 九副牌=gau2 fu3 paai2;
 \xjp@W 九十二度=gau2 sap6 ji6 dou6;
+\xjp@W 九十零=gau2 sap6 leng4;
 \xjp@W 九反之地=gau2 faan2 zi1 dei6;
 \xjp@W 九反地=gau2 faan2 dei6;
 \xjp@W 九只牌=gau2 zek3 paai2;
@@ -4385,6 +4393,7 @@
 \xjp@W 二十四節氣=ji6 sap6 sei3 zit3 hei3;
 \xjp@W 二十年目睹之怪現狀=ji6 sap6 nin4 muk6 dou2 zi1 gwaai3 jin6 zong6;
 \xjp@W 二十日=ji6 sap6 jat6;
+\xjp@W 二十零=ji6 sap6 leng4;
 \xjp@W 二十面體=ji6 sap6 min6 tai2;
 \xjp@W 二叉樹=ji6 caa1 syu6;
 \xjp@W 二叔=ji6 suk1;
@@ -4470,6 +4479,7 @@
 \xjp@W 二等車=ji6 dang2 ce1;
 \xjp@W 二節棍=ji6 zit3 gwan3;
 \xjp@W 二簧=ji6 wong4;
+\xjp@W 二級上將=ji6 kap1 soeng6 zoeng3;
 \xjp@W 二級士官=ji6 kap1 si6 gun1;
 \xjp@W 二級頭=ji6 kap1 tau4;
 \xjp@W 二級頭呼吸器=ji6 kap1 tau4 fu1 kap1 hei3;
@@ -4571,6 +4581,7 @@
 \xjp@W 五副牌=ng5 fu3 paai2;
 \xjp@W 五十步笑百步=ng5 sap6 bou6 siu3 baak3 bou6;
 \xjp@W 五十肩=ng5 sap6 gin1;
+\xjp@W 五十零=ng5 sap6 leng4;
 \xjp@W 五只牌=ng5 zek3 paai2;
 \xjp@W 五台山=ng5 toi4 saan1;
 \xjp@W 五名=ng5 ming4;
@@ -4598,6 +4609,7 @@
 \xjp@W 五房=ng5 fong2;
 \xjp@W 五打一=ng5 daa2 jat1;
 \xjp@W 五斗櫃=ng5 dau2 gwai6;
+\xjp@W 五星上將=ng5 sing1 soeng6 zoeng3;
 \xjp@W 五星旗=ng5 sing1 kei4;
 \xjp@W 五星紅旗=ng5 sing1 hung4 kei4;
 \xjp@W 五星級=ng5 sing1 kap1;
@@ -4665,6 +4677,7 @@
 \xjp@W 五花醃豬肉=ng5 faa1 jip3 zyu1 juk6;
 \xjp@W 五苓散=ng5 ling4 saan2;
 \xjp@W 五蘊=ng5 wan5;
+\xjp@W 五虎上將=ng5 fu2 soeng6 zoeng3;
 \xjp@W 五虎將=ng5 fu2 zoeng3;
 \xjp@W 五號線=ng5 hou6 sin3;
 \xjp@W 五蛇羹=ng5 se4 gang1;
@@ -5418,6 +5431,7 @@
 \xjp@W 什一奉獻=sap6 jat1 fung6 hin3;
 \xjp@W 什菜=zaap6 coi3;
 \xjp@W 什葉=sap6 jip6;
+\xjp@W 什錦=zaap6 gam2;
 \xjp@W 什錦果盤=zaap6 gam2 gwo2 pun4;
 \xjp@W 什錦炒麪=zaap6 gam2 caau2 min6;
 \xjp@W 什錦菜=zaap6 gam2 coi3;
@@ -7605,6 +7619,7 @@
 \xjp@W 便覽=bin6 laam5;
 \xjp@W 便車旅行者=bin6 ce1 leoi5 hang4 ze2;
 \xjp@W 便門=bin6 mun4;
+\xjp@W 係中將=hai6 zung1 zoeng3;
 \xjp@W 係乜係物=hai6 mat1 hai6 mat6;
 \xjp@W 係乜嚟㗎=hai6 mat1 lai4 gaa3;
 \xjp@W 係乜嚟架=hai6 mat1 lai4 gaa3;
@@ -8569,7 +8584,9 @@
 \xjp@W 偕老=gaai1 lou5;
 \xjp@W 做一天和尚=zou6 jat1 tin1 wo4 soeng2;
 \xjp@W 做七=zou6 cat1;
+\xjp@W 做上將=zou6 soeng6 zoeng3;
 \xjp@W 做世界=zou6 sai3 gaai3;
+\xjp@W 做中將=zou6 zung1 zoeng3;
 \xjp@W 做主=zou6 zyu2;
 \xjp@W 做乜=zou6 mat1;
 \xjp@W 做乜也=zou6 mat1 jaa5;
@@ -10577,8 +10594,10 @@
 \xjp@W 兩仔乸=loeng5 zai2 naa2;
 \xjp@W 兩仔爺=loeng5 zai2 je4;
 \xjp@W 兩份=loeng5 fan6;
+\xjp@W 兩位上將=loeng5 wai6 soeng6 zoeng3;
 \xjp@W 兩位唔該=loeng5 wai6 m4 goi1;
 \xjp@W 兩個=loeng5 go3;
+\xjp@W 兩個上將=loeng5 go3 soeng6 zoeng3;
 \xjp@W 兩個包=loeng5 go3 baau1;
 \xjp@W 兩個文明=loeng5 go3 man4 ming4;
 \xjp@W 兩個款=loeng2 go3 fun2;
@@ -10726,6 +10745,7 @@
 \xjp@W 八十丈=baat3 sap6 zoeng6;
 \xjp@W 八十天環遊地球=baat3 sap6 tin1 waan4 jau4 dei6 kau4;
 \xjp@W 八十歲返頭嫁=baat3 sap6 seoi3 faan1 tau4 gaa3;
+\xjp@W 八十零=baat3 sap6 leng4;
 \xjp@W 八卦=baat3 gwaa3;
 \xjp@W 八卦公=baat3 gwaa3 gung1;
 \xjp@W 八卦妹=baat3 gwaa3 mui1;
@@ -11071,6 +11091,7 @@
 \xjp@W 六副牌=luk6 fu3 paai2;
 \xjp@W 六十四位元=luk6 sap6 sei3 wai2 jyun4;
 \xjp@W 六十四卦=luk6 sap6 sei3 gwaa3;
+\xjp@W 六十零=luk6 sap6 leng4;
 \xjp@W 六只牌=luk6 zek3 paai2;
 \xjp@W 六合八法=luk6 hap6 baat3 faat3;
 \xjp@W 六合彩=luk6 hap6 coi2;
@@ -11847,6 +11868,7 @@
 \xjp@W 冚盅=ham6 zung1;
 \xjp@W 冚竇=ham6 dau6;
 \xjp@W 冚蓆瞓石=ham6 zek6 fan3 sek6;
+\xjp@W 冚被=kam2 pei5;
 \xjp@W 冚𠾴唥=ham6 baang6 laang6;
 \xjp@W 冞家=mai1 gaa1;
 \xjp@W 冠上=gun3 soeng6;
@@ -15202,6 +15224,7 @@
 \xjp@W 十里方圓=sap6 lei5 fong1 jyun4;
 \xjp@W 十隻手指有長短=sap6 zek3 sau2 zi2 jau5 coeng4 dyun2;
 \xjp@W 十隻牌=sap6 zek3 paai2;
+\xjp@W 十零=sap6 leng4;
 \xjp@W 十頂=sap6 deng2;
 \xjp@W 十項運動=sap6 hong6 wan6 dung6;
 \xjp@W 十類=sap6 leoi6;
@@ -15308,6 +15331,7 @@
 \xjp@W 千面人=cin1 min6 jan4;
 \xjp@W 千頂=cin1 deng2;
 \xjp@W 千鹼基對=cin1 gaan2 gei1 deoi3;
+\xjp@W 卅零歲=saa1 leng4 seoi3;
 \xjp@W 升任=sing1 jam6;
 \xjp@W 升值=sing1 zik6;
 \xjp@W 升冪=sing1 mik6;
@@ -16759,6 +16783,7 @@
 \xjp@W 叔祖母=suk1 zou2 mou5;
 \xjp@W 叔臺=suk1 toi4;
 \xjp@W 叔記=suk1 gei3;
+\xjp@W 取上將=ceoi2 soeng6 zoeng3;
 \xjp@W 取之不盡=ceoi2 zi1 bat1 zeon6;
 \xjp@W 取代=ceoi2 doi6;
 \xjp@W 取保釋放=ceoi2 bou2 sik1 fong3;
@@ -18139,6 +18164,7 @@
 \xjp@W 同餘類=tung4 jyu4 leoi6;
 \xjp@W 同黨=tung4 dong2;
 \xjp@W 同齡=tung4 ling4;
+\xjp@W 名上將=ming4 soeng6 zoeng3;
 \xjp@W 名下=ming4 haa6;
 \xjp@W 名不副實=ming4 bat1 fu3 sat6;
 \xjp@W 名不正言不順=ming4 bat1 zing3 jin4 bat1 seon6;
@@ -18765,8 +18791,11 @@
 \xjp@W 呢份=nei1 fan6;
 \xjp@W 呢份嘢=nei1 fan6 je5;
 \xjp@W 呢位=ni1 wai2;
+\xjp@W 呢位上將=ni1 wai2 soeng6 zoeng3;
+\xjp@W 呢位中將=ni1 wai2 zung1 zoeng3;
 \xjp@W 呢便=ni1 bin6;
 \xjp@W 呢個=ni1 go3;
+\xjp@W 呢個上將=ni1 go3 soeng6 zoeng3;
 \xjp@W 呢個人呀=nei1 go3 jan4 aa3;
 \xjp@W 呢個嘢=ni1 go3 je5;
 \xjp@W 呢個就有=nei1 go3 zau6 jau5;
@@ -19738,6 +19767,7 @@
 \xjp@W 哎呦=aai1 jau1;
 \xjp@W 哎唷=ai1 jo3;
 \xjp@W 哎喲=aai1 jo1;
+\xjp@W 員上將=jyun4 soeng6 zoeng3;
 \xjp@W 員工=jyun4 gung1;
 \xjp@W 員工仔=jyun4 gung1 zai2;
 \xjp@W 員工會議=jyun4 gung1 wui6 ji5;
@@ -21385,6 +21415,7 @@
 \xjp@W 喪家之狗=song3 gaa1 zi1 gau2;
 \xjp@W 喪屍=song3 si1;
 \xjp@W 喪心病狂=song3 sam1 beng6 kwong4;
+\xjp@W 喪志=song3 zi3;
 \xjp@W 喪服=song1 fuk6;
 \xjp@W 喪權辱國=song3 kyun4 juk6 gwok3;
 \xjp@W 喪氣=song3 hei3;
@@ -21810,7 +21841,9 @@
 \xjp@W 嗰一頁=go2 jat1 jip6;
 \xjp@W 嗰份嘢=go2 fan6 je5;
 \xjp@W 嗰位=go2 wai2;
+\xjp@W 嗰位上將=go2 wai2 soeng6 zoeng3;
 \xjp@W 嗰個=go2 go3;
+\xjp@W 嗰個上將=go2 go3 soeng6 zoeng3;
 \xjp@W 嗰個嘢=go2 go3 je5;
 \xjp@W 嗰個網址=go2 go3 mong5 zi2;
 \xjp@W 嗰個老嘢=go2 go3 lou5 je5;
@@ -21892,6 +21925,8 @@
 \xjp@W 嘁衫尾=cik1 saam1 mei5;
 \xjp@W 嘁起=cik1 hei2;
 \xjp@W 嘁起條筋=cik1 hei2 tiu4 gan1;
+\xjp@W 嘅上將=ge3 soeng6 zoeng3;
+\xjp@W 嘅中將=ge3 zung1 zoeng3;
 \xjp@W 嘅咯=ge3 lo3;
 \xjp@W 嘅唧=ge3 zek1;
 \xjp@W 嘅啫=ge3 ze1;
@@ -22613,6 +22648,7 @@
 \xjp@W 四副牌=sei3 fu3 paai2;
 \xjp@W 四化=sei3 faa3;
 \xjp@W 四十二章經=sei3 sap6 ji6 zoeng1 ging1;
+\xjp@W 四十零=sei3 sap6 leng4;
 \xjp@W 四千蚊度=sei3 cin1 man1 dou2;
 \xjp@W 四只牌=sei3 zek3 paai2;
 \xjp@W 四合院=sei3 hap6 jyun2;
@@ -23038,6 +23074,7 @@
 \xjp@W 圈餅=hyun1 beng2;
 \xjp@W 圈養=hyun1 joeng5;
 \xjp@W 圈點=hyun1 dim2;
+\xjp@W 國上將=gwok3 soeng6 zoeng3;
 \xjp@W 國中之國=gwok3 zung1 zi1 gwok3;
 \xjp@W 國事=gwok3 si6;
 \xjp@W 國事犯=gwok3 si6 faan2;
@@ -26999,6 +27036,7 @@
 \xjp@W 天朗=tin1 long5;
 \xjp@W 天朗氣清=tin1 long5 hei3 ceng1;
 \xjp@W 天朝=tin1 ciu4;
+\xjp@W 天朝上將=tin1 ciu4 soeng6 zoeng3;
 \xjp@W 天材地寶=tin1 coi4 dei6 bou2;
 \xjp@W 天枰座=tin1 ping4 zo6;
 \xjp@W 天桃=tin1 tou2;
@@ -27086,6 +27124,7 @@
 \xjp@W 天窗=tin1 coeng1;
 \xjp@W 天竺=tin1 zuk1;
 \xjp@W 天竺鼠=tin1 zuk1 syu2;
+\xjp@W 天策上將=tin1 caak3 soeng6 zoeng3;
 \xjp@W 天籟=tin1 laai6;
 \xjp@W 天糊=tin1 wu2;
 \xjp@W 天絲=tin1 si1;
@@ -34171,6 +34210,7 @@
 \xjp@W 幾勁下=gei2 ging6 haa5;
 \xjp@W 幾勁啊=gei2 ging6 aa3;
 \xjp@W 幾十百=gei2 sap6 baak3;
+\xjp@W 幾十零=gei2 sap6 leng4;
 \xjp@W 幾千天=gei2 cin1 tin1;
 \xjp@W 幾名=gei2 ming4;
 \xjp@W 幾咁=gei2 gam3;
@@ -34764,6 +34804,7 @@
 \xjp@W 廿幾歲人=jaa6 gei2 seoi3 jan4;
 \xjp@W 廿幾歲仔=jaa6 gei2 seoi3 zai2;
 \xjp@W 廿文廿武=jaa6 man4 jaa6 mou5;
+\xjp@W 廿零歲=jaa6 leng4 seoi3;
 \xjp@W 弁言=bin6 jin4;
 \xjp@W 弄下=lung6 haa5;
 \xjp@W 弄不懂=lung6 bat1 dung2;
@@ -39327,6 +39368,8 @@
 \xjp@W 房艙=fong4 cong1;
 \xjp@W 房車=fong2 ce1;
 \xjp@W 房鋪租售=fong4 pou3 zou1 sau6;
+\xjp@W 房門=fong2 mun4;
+\xjp@W 房門口=fong2 mun4 hau2;
 \xjp@W 房間=fong4 gaan1;
 \xjp@W 房魔=fong4 mo1;
 \xjp@W 所以=so2 ji5;
@@ -43706,6 +43749,7 @@
 \xjp@W 揸個扒=zaa1 go3 baa2;
 \xjp@W 揸兜=zaa1 dau1;
 \xjp@W 揸到實=zaa1 dou3 sat6;
+\xjp@W 揸咪=zaa1 mai1;
 \xjp@W 揸大旗=zaa1 daai6 kei4;
 \xjp@W 揸大膽車=zaa1 daai6 daam2 ce1;
 \xjp@W 揸大葵扇=zaa1 daai6 kwai4 sin3;
@@ -44780,6 +44824,7 @@
 \xjp@W 撥子=but6 zi2;
 \xjp@W 撥子彈=but6 zi2 daan2;
 \xjp@W 撥弦樂器=but6 jin4 ngok6 hei3;
+\xjp@W 撥扇=put3 sin3;
 \xjp@W 撥打=but6 daa2;
 \xjp@W 撥接=but6 zip3;
 \xjp@W 撥款=but6 fun2;
@@ -47976,6 +48021,7 @@
 \xjp@W 日記簿=jat6 gei3 bou2;
 \xjp@W 日訛夜訛=jat6 ngo4 je6 ngo4;
 \xjp@W 日語=jat6 jyu5;
+\xjp@W 日軍中將=jat6 gwan1 zung1 zoeng3;
 \xjp@W 日間=jat6 gaan1;
 \xjp@W 日防夜防=jat6 fong4 je6 fong4;
 \xjp@W 日防夜防家賊難防=jat6 fong4 je6 fong4 gaa1 caak6 naan4 fong4;
@@ -52657,6 +52703,7 @@
 \xjp@W 橄欖山=gaam3 laam5 saan1;
 \xjp@W 橄欖岩=gaam3 laam5 ngaam4;
 \xjp@W 橄欖枝=gaam3 laam5 zi1;
+\xjp@W 橄欖核=gaam3 laam2 wat6;
 \xjp@W 橄欖樹=gaam3 laam5 syu6;
 \xjp@W 橄欖石=gaam3 laam5 sek6;
 \xjp@W 橄欖綠=gaam3 laam5 luk6;
@@ -53086,6 +53133,7 @@
 \xjp@W 權鬥=kyun4 dau3;
 \xjp@W 欏柚=lo4 jau2;
 \xjp@W 欏柚起枕=lo4 jau2 hei2 zam2;
+\xjp@W 欖核=laam2 wat6;
 \xjp@W 欖球=laam2 kau4;
 \xjp@W 欖覈=laam2 wat6;
 \xjp@W 欖角=laam2 gok3;
@@ -55321,6 +55369,7 @@
 \xjp@W 池沼=ci4 ziu2;
 \xjp@W 池湯=ci4 tong1;
 \xjp@W 池窖=ci4 gaau3;
+\xjp@W 池邊樹=ci4 bin1 syu6;
 \xjp@W 池魚=ci4 jyu4;
 \xjp@W 池鹽=ci4 jim4;
 \xjp@W 污七八糟=wu1 cat1 baat3 zou1;
@@ -57109,6 +57158,8 @@
 \xjp@W 海賊版=hoi2 caak6 baan2;
 \xjp@W 海路=hoi2 lou6;
 \xjp@W 海軍=hoi2 gwan1;
+\xjp@W 海軍上將=hoi2 gwan1 soeng6 zoeng3;
+\xjp@W 海軍中將=hoi2 gwan1 zung1 zoeng3;
 \xjp@W 海軍中校=hoi2 gwan1 zung1 gaau3;
 \xjp@W 海軍大校=hoi2 gwan1 daai6 gaau3;
 \xjp@W 海軍官=hoi2 gwan1 gun1;
@@ -58209,6 +58260,7 @@
 \xjp@W 湖泊=wu4 pok3;
 \xjp@W 湖畔=wu4 bun6;
 \xjp@W 湖畔前地=wu4 bun6 cin4 dei6;
+\xjp@W 湖邊樹=wu4 bin1 syu6;
 \xjp@W 湘粉=soeng1 fan2;
 \xjp@W 湘繡=soeng1 sau3;
 \xjp@W 湘西部落=soeng1 sai1 bou6 lok6;
@@ -58340,6 +58392,7 @@
 \xjp@W 溪涌=kai1 cung1;
 \xjp@W 溪澗=kai1 gaan3;
 \xjp@W 溪蟹=kai1 haai5;
+\xjp@W 溪邊樹=kai1 bin1 syu6;
 \xjp@W 溪錢=kai1 cin4;
 \xjp@W 溫乎=wan1 fu1;
 \xjp@W 溫仔=wan1 zai2;
@@ -59952,6 +60005,7 @@
 \xjp@W 炸魷魚須=zaa3 jau4 jyu2 seoi1;
 \xjp@W 炸麪=zaa3 min6;
 \xjp@W 点样=dim2 joeng2;
+\xjp@W 為上將=wai4 soeng6 zoeng3;
 \xjp@W 為保護=wai6 bou2 wu6;
 \xjp@W 為免=wai6 min5;
 \xjp@W 為咩=wai6 me1;
@@ -61725,6 +61779,7 @@
 \xjp@W 爭風喫醋=zang1 fung1 hek3 cou3;
 \xjp@W 爭鬥=zang1 dau3;
 \xjp@W 爭鳴=zang1 ming4;
+\xjp@W 爲上將=wai4 soeng6 zoeng3;
 \xjp@W 爲主=wai4 zyu2;
 \xjp@W 爲之=wai4 zi1;
 \xjp@W 爲之一新=wai4 zi1 jat1 san1;
@@ -65371,6 +65426,7 @@
 \xjp@W 疊起佢=dip6 hei2 keoi5;
 \xjp@W 疊韻=dip6 wan5;
 \xjp@W 疊馬=daap6 maa5;
+\xjp@W 疋布=pat1 bou3;
 \xjp@W 疋頭=pat1 tau4;
 \xjp@W 疍家=daan6 gaa1;
 \xjp@W 疍家話=daan6 gaa1 waa2;
@@ -66690,6 +66746,8 @@
 \xjp@W 百里香=baak3 lei5 hoeng1;
 \xjp@W 百金花=baak3 gam1 faa1;
 \xjp@W 百隻牌=baak3 zek3 paai2;
+\xjp@W 百零歲=baak3 leng4 seoi3;
+\xjp@W 百零萬=baak3 leng4 maan6;
 \xjp@W 百靈鳥=baak3 ling4 niu5;
 \xjp@W 百頂=baak3 deng2;
 \xjp@W 百香果汁=baak3 hoeng1 gwo2 zap1;
@@ -70964,6 +71022,8 @@
 \xjp@W 空身=hung1 san1;
 \xjp@W 空身伶俐=hung1 san1 ling4 lei6;
 \xjp@W 空軍=hung1 gwan1;
+\xjp@W 空軍上將=hung1 gwan1 soeng6 zoeng3;
+\xjp@W 空軍中將=hung1 gwan1 zung1 zoeng3;
 \xjp@W 空運=hung1 wan6;
 \xjp@W 空運費=hung1 wan6 fai3;
 \xjp@W 空郵=hung1 jau4;
@@ -75360,6 +75420,7 @@
 \xjp@W 美譽=mei5 jyu6;
 \xjp@W 美貌=mei5 maau6;
 \xjp@W 美資=mei5 zi1;
+\xjp@W 美軍上將=mei5 gwan1 soeng6 zoeng3;
 \xjp@W 美輪美奐=mei5 leon4 mei5 wun6;
 \xjp@W 美金=mei5 gam1;
 \xjp@W 美鈔=mei5 caau1;
@@ -89068,6 +89129,7 @@
 \xjp@W 路遙知馬力=lou6 jiu4 zi1 maa5 lik6;
 \xjp@W 路還路=lou6 waan4 lou6;
 \xjp@W 路邊店=lou6 bin1 dim3;
+\xjp@W 路邊樹=lou6 bin1 syu6;
 \xjp@W 路邊社=lou6 bin1 se5;
 \xjp@W 路邊蟻=lou6 bin1 ngai5;
 \xjp@W 路邊雞=lou6 bin1 gai1;
@@ -89441,9 +89503,11 @@
 \xjp@W 身段=san1 dyun6;
 \xjp@W 身毒=gyun1 duk1;
 \xjp@W 身水身汗=san1 seoi2 san1 hon6;
+\xjp@W 身為中將=san1 wai4 zung1 zoeng3;
 \xjp@W 身無分文=san1 mou4 fan1 man4;
 \xjp@W 身無長物=san1 mou4 zoeng6 mat6;
 \xjp@W 身爲=san1 wai4;
+\xjp@W 身爲中將=san1 wai4 zung1 zoeng3;
 \xjp@W 身當命抵=san1 dong1 meng6 dai2;
 \xjp@W 身痕=san1 han4;
 \xjp@W 身痕定嘞=san1 han4 ding2 laak3;
@@ -92472,6 +92536,7 @@
 \xjp@W 邊係喔=bin1 hai6 ak1;
 \xjp@W 邊個=bin1 go3;
 \xjp@W 邊個㗎=bin1 go3 gaa3;
+\xjp@W 邊個上將=bin1 go3 soeng6 zoeng3;
 \xjp@W 邊個來嘅=bin1 go3 loi4 ge3;
 \xjp@W 邊個信=bin1 go3 seon3;
 \xjp@W 邊個咁衰=bin1 go3 gam3 seoi1;
@@ -94483,6 +94548,7 @@
 \xjp@W 鎮紙=zan3 zi2;
 \xjp@W 鎮臺=zan3 toi4;
 \xjp@W 鎮遠=zan3 jyun5;
+\xjp@W 鎮長=zan3 zoeng2;
 \xjp@W 鎮靜=zan3 zing6;
 \xjp@W 鎮靜劑=zan3 zing6 zai1;
 \xjp@W 鎮靜藥=zan3 zing6 joek6;
@@ -96590,6 +96656,8 @@
 \xjp@W 陸續=luk6 zuk6;
 \xjp@W 陸路=luk6 lou6;
 \xjp@W 陸軍=luk6 gwan1;
+\xjp@W 陸軍上將=luk6 gwan1 soeng6 zoeng3;
+\xjp@W 陸軍中將=luk6 gwan1 zung1 zoeng3;
 \xjp@W 陸軍中尉=luk6 gwan1 zung1 wai3;
 \xjp@W 陸軍裝=luk6 gwan1 zong1;
 \xjp@W 陸運會=luk6 wan6 wui2;
@@ -99518,6 +99586,7 @@
 \xjp@W 頭碰頭=tau4 pung3 tau4;
 \xjp@W 頭禡=tau4 ngaa6;
 \xjp@W 頭等=tau4 dang2;
+\xjp@W 頭等上將=tau4 dang2 soeng6 zoeng3;
 \xjp@W 頭箍=tau4 ku1;
 \xjp@W 頭簪=tau4 zaam1;
 \xjp@W 頭緒=tau4 seoi5;
@@ -106125,6 +106194,7 @@
 \xjp@K 上官=109;
 \xjp@K 上客=138;
 \xjp@K 上家=137;
+\xjp@K 上將軍=143;
 \xjp@K 上尉軍官=146;
 \xjp@K 上屋搬下屋=172;
 \xjp@K 上層=124;
@@ -108516,6 +108586,7 @@
 \xjp@K 五彩賓紛=150;
 \xjp@K 五房=157;
 \xjp@K 五斗櫃=143;
+\xjp@K 五星上將=144;
 \xjp@K 五星旗=145;
 \xjp@K 五星紅旗=138;
 \xjp@K 五星級=129;
@@ -109198,6 +109269,7 @@
 \xjp@K 什一奉獻=150;
 \xjp@K 什菜=146;
 \xjp@K 什葉=142;
+\xjp@K 什錦=141;
 \xjp@K 什錦果盤=152;
 \xjp@K 什錦炒麪=148;
 \xjp@K 什錦菜=145;
@@ -117173,6 +117245,7 @@
 \xjp@K 十選一=165;
 \xjp@K 十邊形=148;
 \xjp@K 十隻手指有長短=178;
+\xjp@K 十零=149;
 \xjp@K 十頂=147;
 \xjp@K 十項運動=150;
 \xjp@K 十類=172;
@@ -121927,6 +122000,7 @@
 \xjp@K 喪家之狗=172;
 \xjp@K 喪屍=97;
 \xjp@K 喪心病狂=138;
+\xjp@K 喪志=142;
 \xjp@K 喪服=142;
 \xjp@K 喪權辱國=140;
 \xjp@K 喪氣=140;
@@ -136352,6 +136426,8 @@
 \xjp@K 房舍=142;
 \xjp@K 房艙=147;
 \xjp@K 房車=132;
+\xjp@K 房門=116;
+\xjp@K 房門口=142;
 \xjp@K 房間=99;
 \xjp@K 房魔=148;
 \xjp@K 所以=64;
@@ -179310,6 +179386,7 @@
 \xjp@K 鎮紙=143;
 \xjp@K 鎮臺=135;
 \xjp@K 鎮遠=137;
+\xjp@K 鎮長=136;
 \xjp@K 鎮靜=137;
 \xjp@K 鎮靜劑=148;
 \xjp@K 鎮靜藥=144;

@@ -4998,8 +4998,6 @@
 \xjp@SW 人工乾預=172,jan4 gung1 gon1 jyu6;
 \xjp@SW 人煉=205,jan4 lin2;
 \xjp@SW 什裏店=205,sap6 lei5 dim3;
-\xjp@SW 什錦炒面=148,zaap6 gam2 caau2 min6;
-\xjp@SW 什錦面=147,zaap6 gam2 min6;
 \xjp@SW 仆人=112,buk6 jan4;
 \xjp@SW 仆仆=141,buk6 buk6;
 \xjp@SW 仆使=148,buk6 si2;
@@ -6286,7 +6284,6 @@
 \xjp@SW 檐篷=205,jam4 pung4;
 \xjp@SW 檢復=148,gim2 fuk1;
 \xjp@SW 櫃柳=154,geoi2 lau5;
-\xjp@SW 欖核=205,laam2 wat6;
 \xjp@SW 欲深溪壑=205,juk6 sam1 hai4 kok3;
 \xjp@SW 歐米茄表公司=205,au1 mai5 gaa1 biu1 gung1 si1;
 \xjp@SW 歐裏=205,au1 lei5;
@@ -7285,7 +7282,6 @@
 \xjp@SW 雪窗螢幾=154,syut3 coeng1 jing4 gei1;
 \xjp@SW 雲翻雨復=161,wan4 faan1 jyu5 fuk1;
 \xjp@SW 雲須=149,wan4 sou1;
-\xjp@SW 零只=149,ling4 zek3;
 \xjp@SW 電動須刨=205,din6 dung6 sou1 paau4;
 \xjp@SW 電器舖=168,din6 hei3 pou3;
 \xjp@SW 電子表=142,din6 zi2 biu1;
@@ -7531,6 +7527,7 @@
 \xjp@SP 細只=zek3;
 \xjp@SP 萬只=zek3;
 \xjp@SP 邊只=zek3;
+\xjp@SP 零只=zek3;
 \xjp@SN 只不過=zi2;
 \xjp@SN 只兔=zek3;
 \xjp@SN 只剩=zi2;
