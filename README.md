@@ -12,7 +12,7 @@ material in LaTeX, such as teaching notes, lyrics or poetry, where the
 pronunciation of each character should be shown above it.
 
 Pronunciation is determined by looking at the context and cross-referencing
-it with a list of about 104 000 words. The package supports XeLaTeX and
+it with a list of about 105 000 words. The package supports XeLaTeX and
 LuaLaTeX, and it was inspired by xpinyin, which adds Mandarin pinyin to
 Simplified Chinese characters. Text typed in Simplified Chinese characters is
 read as well (Section "Simplified characters"). A Python version that gives
@@ -292,11 +292,14 @@ data.
 ## Data
 
 The readings are stored in `xjyutping-chars.def` (27 508 characters) and
-`xjyutping-words.def` (about 104 000 words, with how often each is used),
+`xjyutping-words.def` (about 105 000 words, with how often each is used),
 while `xjyutping-simp.def` holds the traditional form of 3 544 simplified
-characters, 2 753 simplified spellings of words and 103 rules for characters
-standing alone. They
-are built by `tools/build-data.py` from six sources, which
+characters, 2 742 simplified spellings of words and 45 rules for characters
+standing alone. The
+1 339 rules in `xjyutping-chars.def` read a character standing alone by the
+one or two characters after it (使 *sai2* in 使錢) or before it (到 *dou2* in
+買到, *dou3* in 嚟到). The files
+are built by `tools/build-data.py` from seven sources, which
 `tools/fetch-sources.sh` downloads,
 
 - the Jyutping table of the Linguistic Society of Hong Kong (LSHK), for the
@@ -304,9 +307,10 @@ are built by `tools/build-data.py` from six sources, which
 - rime-cantonese, for the default readings, the main word list and the word
   frequencies,
 - ToJyutping, for the choice between the readings rime gives a word and for
-  508 more words,
+  334 more words,
 - CC-Canto and the Cantonese readings of CC-CEDICT from Jyut Dictionary, for
-  2 622 more words,
+  2 519 more words,
+- words.hk (粵典), for 394 more words,
 - OpenCC, for variant shapes and for the simplified characters and phrases
   and
 - 粵音資料集叢, for the readings of 640 rare characters.
@@ -332,14 +336,18 @@ xjyutping-py when that repository is next to this one.
 We measured the accuracy on seven corpora. The Hong Kong Cantonese Corpus
 (HKCanCor) is a corpus of conversation recorded in the 1990s whose 161 045
 characters were annotated with Jyutping by hand. On the half of its files
-that was kept out of the tuning, the package reads 95.6% of the characters
-correctly (94.0% in 1.4.0) and 97.9% of the characters outside
+that was kept out of the tuning, the package reads 95.9% of the characters
+correctly (94.0% in 1.4.0) and 98.2% of the characters outside
 sentence-final particles and interjections, while ToJyutping 3.2.0 reads
 92.6% and 96.1%. On the particles of CantoMap, which were transcribed by ear,
 it reads 97.5% (79.0% in 1.4.0, 83.0% for ToJyutping). On fresh sentences of
 SpiCE, MagicHub and WenetSpeech-Yue, where the systems disagree, the reading
 of xjyutping was judged right in 95.3% of the cases (94.9% in 1.5.0), against
-60.7% for ToJyutping.
+60.7% for ToJyutping. In December 2026 we also drew 1 360 characters at
+random from such sentences, among those that have more than one reading, and
+had language models judge them blind. We did not look at the errors while the
+rules were written. The package read 98.0% of them correctly, against 97.1% for 2.0.2 and 94.2% for
+ToJyutping.
 
 On the [yue-g2p-benchmark](https://github.com/hon9kon9ize/yue-g2p-benchmark)
 of hon9kon9ize, which asks for the reading of one character in each of 2 128
@@ -352,7 +360,9 @@ published figures of ToJyutping when the word list of ToJyutping 3.2.0 is
 scored with it. A difference below about one percentage point is within the
 sampling error of a test of this size, and of the 195 characters counted as
 wrong, 31 had an expected reading that is in none of our sources. Some readings
-have been corrected since, and the score has not been measured again.
+have been corrected since, and the score has not been measured again. Part of
+the benchmark is taken from words.hk, which the build has read since, so a new
+score on that part would not be an independent test.
 
 Part II, Sections 10 and 11 of `CHANGELOG.md` describe the tests on the corpora.
 
@@ -392,7 +402,7 @@ We also thank the authors of the data sources,
   [rime-cantonese](https://github.com/rime/rime-cantonese) (粵語拼音輸入方案,
   CC BY 4.0), which gives the default readings and most of the words, and
   for [ToJyutping](https://github.com/CanCLID/ToJyutping) (BSD-2-Clause),
-  whose word list chooses between rime's readings of a word and adds 508
+  whose word list chooses between rime's readings of a word and adds 334
   words,
 - 石見田, for 粵音資料集叢 ([jyut.net](https://jyut.net/about), data at
   [jyutnet/cantonese-books-data](https://github.com/jyutnet/cantonese-books-data)),
@@ -402,6 +412,9 @@ We also thank the authors of the data sources,
   Cantonese-English Dictionary* (1947), 粵音韻彙 (1941), 道字典 (1941),
   道漢字音 (1939), 民眾識字粵語拼音字彙 (1931), 廣話國語一貫未定稿 (1916) and
   分部分音廣話九聲字宗 (1914),
+- the editors and contributors of [words.hk](https://words.hk) (粵典), whose
+  [word list](https://words.hk/faiman/analysis/) is in the public domain,
+  for about 400 more words and for the corrections of about 250 readings,
 - Aaron Tan, for [Jyut Dictionary](https://github.com/aaronhktan/jyut-dict),
   which distributes CC-Canto (© 2015–17 Pleco Inc.,
   [cantonese.org](https://cantonese.org), CC BY-SA 3.0) and the Cantonese

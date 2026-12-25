@@ -49,6 +49,8 @@ They are adapted from:
     Infrastructure Development Workgroup (CanCLID) and its contributors,
     https://github.com/CanCLID/ToJyutping, BSD 2-Clause License (the notice
     is reproduced below);
+  * the word list of words.hk (粵典), https://words.hk/faiman/analysis/, by its
+    editors and contributors, public domain;
   * the Hong Kong and Taiwan variant tables and the simplified and
     traditional character and phrase tables (STCharacters, STPhrases,
     TSCharacters, TSPhrases) of OpenCC by Carbo Kuo (BYVoid) and its

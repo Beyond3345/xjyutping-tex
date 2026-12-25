@@ -136,7 +136,9 @@
 % \xjp@v@<char>: canonical variant.  \xjp@w@<word>: word reading.
 % \xjp@e@<char>: longest word ending in <char>.  \xjp@k@<word or char>:
 % its cost, from how often it is used.  \xjp@x@<char><next>: the reading of
-% <char> standing alone before the one or two characters <next>.  User
+% <char> standing alone before the one or two characters <next>.
+% \xjp@p@<prev><char>: the same after the one or two characters <prev>, or
+% after ^, the start of the run.  User
 % settings live in \xjp@u@<char> and \xjp@w@<word> (then also
 % \xjp@uw@<word>).
 % ---------------------------------------------------------------------------
@@ -156,6 +158,7 @@
 \int_new:N \g__xjyutping_unknown_int   % cost of what the data does not count
 \cs_new_protected:cpn { xjp@D } #1; { \int_gset:Nn \g__xjyutping_unknown_int {#1} }
 \cs_new_protected:cpn { xjp@N } #1 = #2; { \cs_gset_nopar:cpn { xjp@x@ #1 } {#2} }
+\cs_new_protected:cpn { xjp@P } #1 = #2; { \cs_gset_nopar:cpn { xjp@p@ #1 } {#2} }
 % Simplified input (xjyutping-simp.def).  \xjp@sa@<char>: the traditional
 % character that a character of simplified script only is read as, in any
 % text; such a character also gets a \xjp@c@, which makes it a Chinese
@@ -2436,8 +2439,9 @@
 % follow it in the run (\xjp@x@), by the spelling as it is read, then by
 % canonical spelling; the longer pattern first.  In simplified text the
 % patterns of \xjp@sn@ come before those of \xjp@x@ of the same length, and
-% last comes the pattern with the character before (\xjp@sp@), both by
-% canonical spelling.
+% then comes the pattern with the character before (\xjp@sp@), both by
+% canonical spelling.  Last, in any text, come the patterns with the two and
+% the one character before, or with ^ at the start of the run (\xjp@p@).
 \bool_new:N \l__xjyutping_next_bool
 \cs_new_protected:Npn \__xjyutping_next:n #1
   {
@@ -2452,6 +2456,18 @@
         \__xjyutping_next_try:ne { sp@ }
           { \__xjyutping_word:nnN { #1 - 1 } {#1} \__xjyutping_can:n }
       }
+    \int_compare:nNnT {#1} > { 2 } { \__xjyutping_prev:nn { #1 - 2 } {#1} }
+    \int_compare:nNnTF {#1} > { 1 }
+      { \__xjyutping_prev:nn { #1 - 1 } {#1} }
+      {
+        \__xjyutping_next_try:ne { p@ }
+          { \c_circumflex_str \__xjyutping_word:nnN {#1} {#1} \__xjyutping_base:n }
+      }
+  }
+\cs_new_protected:Npn \__xjyutping_prev:nn #1#2
+  {
+    \__xjyutping_next_try:ne { p@ } { \__xjyutping_word:nnN {#1} {#2} \__xjyutping_base:n }
+    \__xjyutping_next_try:ne { p@ } { \__xjyutping_word:nnN {#1} {#2} \__xjyutping_can:n }
   }
 \cs_new_protected:Npn \__xjyutping_next:nn #1#2
   {

@@ -554,7 +554,7 @@ Compile with \texttt{xelatex} or \texttt{lualatex} instead.
 
 \section{Data and licences}
 
-The readings come from five groups of sources, which
+The readings come from six groups of sources, which
 \texttt{tools/fetch-sources.sh} downloads at pinned commits,
 \begin{itemize}
 \item the \emph{Cantonese Pronunciation List of Characters for Computers}
@@ -563,10 +563,11 @@ The readings come from five groups of sources, which
   the words, with rime-cantonese treated as authoritative,
 \item the word list of \pkg{ToJyutping} (BSD 2-Clause), which chooses
   between the readings that rime-cantonese gives a word, following Hong Kong
-  usage (公園 \emph{gung1 jyun2}), and adds 508 words,
+  usage (公園 \emph{gung1 jyun2}), and adds 334 words,
 \item CC-Canto and the Cantonese readings of CC-CEDICT (both CC~BY-SA~3.0, by
-  Pleco), as distributed with Jyut Dictionary, which add 2\,622 words, each
+  Pleco), as distributed with Jyut Dictionary, which add 2\,519 words, each
   only where it changes a reading and passes checks against rime-cantonese,
+\item the word list of words.hk (粵典, public domain), which adds 394 words,
 \item the book data of 粵音資料集叢, which gives the readings of 640 rare
   characters that the others lack and
 \item the variant tables of OpenCC (Apache-2.0), together with its tables
@@ -583,8 +584,8 @@ simplified text) from these sources.
 
 We measured the accuracy on seven corpora. On the Hong Kong Cantonese Corpus
 (HKCanCor), whose 161\,045 characters of conversation were annotated with
-Jyutping by hand, the package reads 95.6\% of the characters correctly on
-the half of the files kept out of the tuning, and 97.9\% of the characters
+Jyutping by hand, the package reads 95.9\% of the characters correctly on
+the half of the files kept out of the tuning, and 98.2\% of the characters
 outside sentence-final particles and interjections. On the particles of
 CantoMap, which were transcribed by ear, it reads 97.5\%, and on fresh
 sentences of SpiCE, MagicHub and WenetSpeech-Yue, where the systems
