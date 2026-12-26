@@ -4843,7 +4843,6 @@
 \xjp@SW 主乾=160,zyu2 gon3;
 \xjp@SW 主仆=131,zyu2 buk6;
 \xjp@SW 乃裏=147,naai5 lei5;
-\xjp@SW 乜嘢新絲蘿卜皮=205,mat1 je5 san1 si1 lo4 baak6 pei5;
 \xjp@SW 乜嘢新鮮蘿卜皮=205,mat1 je5 san1 sin1 lo4 baak6 pei5;
 \xjp@SW 九裏=141,gau2 lei5;
 \xjp@SW 九龍表行=154,gau2 lung4 biu2 haang4;
@@ -5036,7 +5035,7 @@
 \xjp@SW 佔夢=145,zim1 mung6;
 \xjp@SW 佔射=152,zim1 se6;
 \xjp@SW 佔強=144,zim1 koeng4;
-\xjp@SW 佔房=144,zim1 fong4;
+\xjp@SW 佔房=144,zim1 fong2;
 \xjp@SW 佔拜=160,zim1 baai3;
 \xjp@SW 佔斷=145,zim1 tyun5;
 \xjp@SW 佔星師=143,zim3 sing1 si1;
@@ -5102,7 +5101,6 @@
 \xjp@SW 內髒=121,noi6 zong6;
 \xjp@SW 全須全尾兒=205,cyun4 sou1 cyun4 mei5 ji4;
 \xjp@SW 全鬥煥=144,cyun4 dau2 wun6;
-\xjp@SW 兩只牌=156,loeng5 zek3 paai2;
 \xjp@SW 兩撇須=205,loeng5 pit3 sou1;
 \xjp@SW 八仙臺=205,baat3 sin1 toi2;
 \xjp@SW 八字須=205,baat3 zi6 sou1;
@@ -5121,9 +5119,8 @@
 \xjp@SW 兼並=135,gim1 ping3;
 \xjp@SW 兼聽則明偏信則暗=149,gim1 teng1 zak1 ming4 pin1 seon3 zak1 am3;
 \xjp@SW 冇事冇乾=164,mou5 si6 mou5 gon3;
-\xjp@SW 冇捱冇憑=205,mou5 ngai1 mou5 bang6;
+\xjp@SW 冇捱冇憑=205,mou5 aai1 mou5 bang6;
 \xjp@SW 冇煉用=205,mou5 lin2 jung6;
-\xjp@SW 冇釐心機=205,mou5 lai4 sam1 gei1;
 \xjp@SW 再乾=142,zoi3 gon3;
 \xjp@SW 冚席瞓石=205,ham6 zek6 fan3 sek6;
 \xjp@SW 冚鬥=205,kam2 dau2;
@@ -5184,7 +5181,9 @@
 \xjp@SW 劃龍舟=143,waa4 lung4 zau1;
 \xjp@SW 劈裏=143,pek3 lei5;
 \xjp@SW 劉佔吉=165,lau4 zim1 gat1;
+\xjp@SW 劉阮上天臺=159,lau4 jyun2 soeng6 tin1 toi2;
 \xjp@SW 劍杆=143,gim3 gon3;
+\xjp@SW 力行雞=205,lik6 hang4 gai1;
 \xjp@SW 加裏=139,gaa1 lei5;
 \xjp@SW 加裏寧格勒=144,gaa1 lei5 ning4 gaak3 lak6;
 \xjp@SW 加裏肋亞=148,gaa1 lei5 lak6 aa3;
@@ -5258,7 +5257,7 @@
 \xjp@SW 只立=145,zek3 laap6;
 \xjp@SW 只聲不出=163,zek3 seng1 bat1 ceot1;
 \xjp@SW 只舖=146,zi2 pou1;
-\xjp@SW 只言片字=148,zek3 jin4 pin3 zi6;
+\xjp@SW 只言片字=148,zek3 jin4 pin2 zi6;
 \xjp@SW 只言片語=140,zek3 jin4 pin3 jyu5;
 \xjp@SW 只身=132,zek3 san1;
 \xjp@SW 只輪不反=157,zek3 leon4 bat1 faan2;
@@ -5334,7 +5333,6 @@
 \xjp@SW 咀咽=154,zeoi2 jin3;
 \xjp@SW 咁了解=135,gam3 liu5 gaai2;
 \xjp@SW 和平裏=140,wo4 ping4 lei5;
-\xjp@SW 咪表=205,mai1 biu1;
 \xjp@SW 咽下=137,jin3 haa6;
 \xjp@SW 咽不了=150,jin3 bat1 liu5;
 \xjp@SW 咽了=141,jin3 liu5;
@@ -5357,6 +5355,7 @@
 \xjp@SW 哲裏木=205,zit3 lei5 muk6;
 \xjp@SW 唔上得大臺=205,m4 soeng5 dak1 daai6 toi2;
 \xjp@SW 唔復=185,m4 fuk1;
+\xjp@SW 唔着=124,m4 zoek6;
 \xjp@SW 唔舍得=106,m4 se2 dak1;
 \xjp@SW 唔食人間煙火=205,ng4 sik6 jan4 gaan1 jin1 fo2;
 \xjp@SW 唾沫直咽=205,toe5 mut6 zik6 jin3;
@@ -5474,6 +5473,7 @@
 \xjp@SW 大欖湧=205,daai6 laam5 cung1;
 \xjp@SW 大湧=205,daai6 cung1;
 \xjp@SW 大瀝=205,daai6 lik6;
+\xjp@SW 大煙囪=205,daai6 jin1 cung1;
 \xjp@SW 大腸杆菌=138,daai6 coeng4 gon3 kwan2;
 \xjp@SW 大舖癮=178,daai6 pou1 jan5;
 \xjp@SW 大蠟=147,daai6 caa3;
@@ -5583,6 +5583,7 @@
 \xjp@SW 師爺須=205,si1 je4 sou1;
 \xjp@SW 席嗲=205,zek6 de1;
 \xjp@SW 席攝底=205,zek6 sip3 dai2;
+\xjp@SW 席棚=146,zek6 paang4;
 \xjp@SW 席西=205,zek6 sai1;
 \xjp@SW 席飯=205,zek6 bung6;
 \xjp@SW 帶扣=205,daai2 kau3;
@@ -5792,6 +5793,7 @@
 \xjp@SW 戚墅堰區=142,cik1 seoi6 jin2 keoi1;
 \xjp@SW 戚裏=146,cik1 lei5;
 \xjp@SW 戰鬥部=205,zin3 dau2 bou6;
+\xjp@SW 房舖租售=205,fong4 pou3 zou1 sau6;
 \xjp@SW 所乾=143,so2 gon3;
 \xjp@SW 手不松=149,sau2 bat1 sung1;
 \xjp@SW 手工臺=148,sau2 gung1 toi2;
@@ -5906,7 +5908,7 @@
 \xjp@SW 捱宰=205,aai1 zoi2;
 \xjp@SW 捱家=142,aai1 gaa1;
 \xjp@SW 捱山塞海=152,aai1 saan1 sak1 hoi2;
-\xjp@SW 捱憑=205,aai1 beng6;
+\xjp@SW 捱憑=205,aai1 bang6;
 \xjp@SW 捱憑椅=205,aai1 peng1 ji2;
 \xjp@SW 捱戶=142,aai1 wu6;
 \xjp@SW 捱批=142,aai1 pai1;
@@ -6048,6 +6050,7 @@
 \xjp@SW 晒哋=178,saai3 dei2;
 \xjp@SW 晒地=152,saai3 dei2;
 \xjp@SW 晒席=205,saai3 zek6;
+\xjp@SW 晒晾=205,saai3 long6;
 \xjp@SW 晒棚=172,saai3 paang2;
 \xjp@SW 晒衣繩=146,saai3 ji1 sing4;
 \xjp@SW 晒衫夾=205,saai3 saam1 gip2;
@@ -6257,7 +6260,6 @@
 \xjp@SW 樂裏=205,lok6 lei5;
 \xjp@SW 標佔=149,biu1 zim1;
 \xjp@SW 標志=117,biu1 zi3;
-\xjp@SW 標志位=205,biu1 zi3 wai2;
 \xjp@SW 標裏鎮=205,biu1 lei5 zan3;
 \xjp@SW 樠溪=205,mun4 hai4;
 \xjp@SW 模裏西斯=148,mou4 lei5 sai1 si1;
@@ -6329,9 +6331,11 @@
 \xjp@SW 浚縣=142,seon3 jyun6;
 \xjp@SW 浪琴表=143,long6 kam4 biu1;
 \xjp@SW 浮松=150,fau4 sung1;
+\xjp@SW 海上臺風警報=151,hoi2 soeng6 toi4 fung1 ging2 bou3;
 \xjp@SW 海裏海外=198,hoi2 leoi5 hoi2 ngoi6;
 \xjp@SW 液晶表=146,jik6 zing1 biu1;
 \xjp@SW 淚眼蒙矓=149,leoi6 ngaan5 mung4 lung4;
+\xjp@SW 深海煙囪=205,sam1 hoi2 jin1 cung1;
 \xjp@SW 深湧=205,sam1 cung1;
 \xjp@SW 清杆運動=205,cing1 gon3 wan6 dung6;
 \xjp@SW 清臺=143,cing1 toi2;
@@ -6350,7 +6354,7 @@
 \xjp@SW 滴裏搭拉=205,dik6 ne1 daap3 laai1;
 \xjp@SW 滷水鴨=205,lou5 seoi2 aap2;
 \xjp@SW 滿洲裏=141,mun5 zau1 lei5;
-\xjp@SW 漚郁=152,au1 wat1;
+\xjp@SW 漚郁=152,au3 wat1;
 \xjp@SW 漿水面=205,zoeng1 seoi2 min6;
 \xjp@SW 潕溪=205,mou5 hai4;
 \xjp@SW 潛丘札記=205,cim4 jau1 zaap3 gei3;
@@ -6363,6 +6367,7 @@
 \xjp@SW 火繩杆=173,fo2 sing2 gon3;
 \xjp@SW 火鬥=147,fo2 dau2;
 \xjp@SW 炊煙嫋嫋=143,ceoi1 jin1 niu5 niu5;
+\xjp@SW 炕席=146,kong3 zek6;
 \xjp@SW 炕面包=205,hong3 min6 baau1;
 \xjp@SW 烏裏=144,wu1 lei5;
 \xjp@SW 烏釐單刀=205,wu1 lei1 daan1 dou1;
@@ -6379,7 +6384,6 @@
 \xjp@SW 煉爆春袋=205,lin2 baau3 ceon1 doi2;
 \xjp@SW 煉贏=205,lin2 jeng4;
 \xjp@SW 煉車=205,lin2 ce1;
-\xjp@SW 煙囪=205,jin1 cung1;
 \xjp@SW 煙子=205,jin2 zi2;
 \xjp@SW 煙杆=144,jin1 gon3;
 \xjp@SW 煙袋杆兒=151,jin1 doi2 gon3 ji4;
@@ -6387,7 +6391,7 @@
 \xjp@SW 煙霧彌漫=205,jin1 mou6 nei4 maan6;
 \xjp@SW 煙鬥=139,jin1 dau2;
 \xjp@SW 煤氣表=205,mui4 hei3 biu1;
-\xjp@SW 照相乾片=205,ziu3 soeng2 gon1 pin3;
+\xjp@SW 照相乾片=205,ziu3 soeng2 gon1 pin2;
 \xjp@SW 煩復=149,faan4 fuk1;
 \xjp@SW 煮粥焚須=152,zyu2 zuk1 fan4 sou1;
 \xjp@SW 熅鬥=205,wan1 dau2;
@@ -6405,11 +6409,12 @@
 \xjp@SW 爲的是=170,wai6 dik1 si6;
 \xjp@SW 爲荷=205,wai6 ho4;
 \xjp@SW 父乾=149,fu6 gon3;
+\xjp@SW 牀席=146,cong4 zek6;
 \xjp@SW 牀板跳上席=205,cong4 baan2 tiu3 soeng5 zek6;
 \xjp@SW 牀舖=131,cong4 pou1;
 \xjp@SW 牀舖被席=168,cong4 pou1 pei5 zek6;
 \xjp@SW 片言只語=143,pin3 jin4 zek3 jyu5;
-\xjp@SW 片語只辭=159,pin3 jyu5 zek3 ci4;
+\xjp@SW 片語只辭=159,pin2 jyu5 zek3 ci4;
 \xjp@SW 牖裏=151,jau5 lei5;
 \xjp@SW 牙簽樓=205,ngaa4 cim1 lau2;
 \xjp@SW 牛只=141,ngau4 zek3;
@@ -6522,6 +6527,7 @@
 \xjp@SW 眼蒙蒙=164,ngaan5 mung4 mung4;
 \xjp@SW 眼鏡舖=168,ngaan5 geng2 pou2;
 \xjp@SW 着緊=126,zoek6 gan2;
+\xjp@SW 着龍袍唔似太子=205,zoek3 lung4 pou4 m4 ci5 taai3 zi2;
 \xjp@SW 睡眼蒙矓=148,seoi6 ngaan5 mung4 lung4;
 \xjp@SW 睡舖=205,seoi6 pou1;
 \xjp@SW 瞀裏=205,mau6 lei5;
@@ -6541,7 +6547,6 @@
 \xjp@SW 碼表=141,maa5 biu1;
 \xjp@SW 磨爛席=205,mo4 laan6 zek6;
 \xjp@SW 示復=151,si6 fuk1;
-\xjp@SW 神曲茶=149,san4 guk1 caa4;
 \xjp@SW 神經乾=142,san4 ging1 gon3;
 \xjp@SW 神裏=205,san4 lei5;
 \xjp@SW 福生於微=155,fuk1 saang1 jyu1 mei4;
@@ -6572,6 +6577,7 @@
 \xjp@SW 窮鼠齧狸=205,kung4 syu2 jit6 lei4;
 \xjp@SW 竊佔=149,sit3 zim1;
 \xjp@SW 童仆=145,tung4 buk6;
+\xjp@SW 竹席=143,zuk1 zek6;
 \xjp@SW 笆鬥=146,baa1 dau2;
 \xjp@SW 答復=121,daap3 fuk1;
 \xjp@SW 筲鬥=165,saau1 dau2;
@@ -6631,6 +6637,7 @@
 \xjp@SW 纖夫=142,hin1 fu1;
 \xjp@SW 纖戶=157,hin1 wu6;
 \xjp@SW 纖道=205,hin1 dou6;
+\xjp@SW 羅釐=205,lo3 li1;
 \xjp@SW 羅鬥=205,lo4 dau2;
 \xjp@SW 羊咩須=205,joeng4 me1 sou1;
 \xjp@SW 羊須瘡=154,joeng4 sou1 cong1;
@@ -6650,6 +6657,7 @@
 \xjp@SW 老虎頭上叮蝨乸=205,lou5 fu2 tau4 soeng6 deng1 sat1 naa2;
 \xjp@SW 老鬥=146,lou5 dau2;
 \xjp@SW 老麼=205,lou5 jiu1;
+\xjp@SW 老齧齧=205,lou5 nget4 nget4;
 \xjp@SW 考核=120,haau2 hat6;
 \xjp@SW 聖修伯裏=148,sing3 sau1 baak3 lei5;
 \xjp@SW 聖餐臺=153,sing3 caan1 toi4;
@@ -6820,7 +6828,6 @@
 \xjp@SW 華裏=141,waa4 lei5;
 \xjp@SW 菲舍爾=143,fei1 se2 ji5;
 \xjp@SW 萊裏達=149,loi4 lei5 daat6;
-\xjp@SW 萬只牌=205,maan6 zek3 paai2;
 \xjp@SW 萬壇=205,maan6 taam4;
 \xjp@SW 萬年歷表=146,maan6 nin4 lik6 biu1;
 \xjp@SW 萬裏=140,maan6 lei5;
@@ -6831,6 +6838,7 @@
 \xjp@SW 葉韻=144,hip6 wan5;
 \xjp@SW 葛裏芬=150,got3 lei5 fan1;
 \xjp@SW 董裏府=150,dung2 lei5 fu2;
+\xjp@SW 葦席=145,wai5 zek6;
 \xjp@SW 蒙忪=205,mung1 sung1;
 \xjp@SW 蒙松雨=152,mung4 sung1 jyu5;
 \xjp@SW 蒙豬眼=205,mung1 zyu1 ngaan5;
@@ -6890,7 +6898,6 @@
 \xjp@SW 衍聲復詞=205,jin5 sing1 fuk1 ci4;
 \xjp@SW 街裏街坊=148,gaai1 lei5 gaai1 fong1;
 \xjp@SW 衝涼=101,cung1 loeng4;
-\xjp@SW 衝涼房=138,cung1 loeng4 fong2;
 \xjp@SW 衝涼舖=205,cung1 loeng4 pou2;
 \xjp@SW 衝澡=143,cung1 cou3;
 \xjp@SW 衝着=178,cung1 zoek6;
@@ -6927,7 +6934,6 @@
 \xjp@SW 袋表=147,doi6 biu1;
 \xjp@SW 被乾=144,bei6 gon3;
 \xjp@SW 被復=145,bei6 fuk1;
-\xjp@SW 被舖=142,pei5 pou1;
 \xjp@SW 被頭散發=154,pei5 tau4 saan2 faat3;
 \xjp@SW 裁並=147,coi4 ping3;
 \xjp@SW 裏乘=205,lei5 sing4;
@@ -7219,6 +7225,7 @@
 \xjp@SW 鐘意=77,zung1 ji3;
 \xjp@SW 鐘表=133,zung1 biu1;
 \xjp@SW 鐘表行=146,zung1 biu1 hong2;
+\xjp@SW 鐘點房=205,zung1 dim2 fong4;
 \xjp@SW 鑽杆=142,zyun3 gon3;
 \xjp@SW 長乾裏=205,coeng4 gon1 lei5;
 \xjp@SW 長籲=142,coeng4 jyu1;
@@ -7298,8 +7305,8 @@
 \xjp@SW 靠吓=166,kaau3 haak3;
 \xjp@SW 靠舖牛力=205,kaau3 pou1 ngau4 lik6;
 \xjp@SW 面包=110,min6 baau1;
-\xjp@SW 面包片=142,min6 baau1 pin2;
-\xjp@SW 面房裏=205,min6 fong4 lei5;
+\xjp@SW 面包房=142,min6 baau1 fong4;
+\xjp@SW 面房裏=205,min6 fong2 lei5;
 \xjp@SW 面條=125,min6 tiu2;
 \xjp@SW 面條兒=146,min6 tiu4 ji4;
 \xjp@SW 面白無須=147,min6 baak6 mou4 sou1;
@@ -7488,14 +7495,22 @@
 \xjp@SP 幾舖=pou1;
 \xjp@SP 張臺=toi2;
 \xjp@SN 上周=soeng6;
+\xjp@SN 上天臺=soeng5;
+\xjp@SN 上舞臺=soeng5;
+\xjp@SN 上講臺=soeng5;
+\xjp@SN 下個只=haa6;
 \xjp@SN 下周=haa6;
 \xjp@SN 只僵=zek3;
+\xjp@SN 名着=ming4;
 \xjp@SN 咁復=gam3;
 \xjp@SN 咁悽=gam3;
 \xjp@SN 咁溼=gam3;
 \xjp@SN 咁爲=gam2;
 \xjp@SN 咁畀=gam2;
 \xjp@SN 咁鐘=gam3;
+\xjp@SN 咪以爲=mai5;
+\xjp@SN 成臺=seng4;
+\xjp@SN 掂只=dim3;
 \xjp@SN 爲主公=wai6;
 \xjp@SN 爲今=wai4;
 \xjp@SN 爲你=wai6;
@@ -7508,15 +7523,25 @@
 \xjp@SN 爲國爲=wai6;
 \xjp@SN 爲大家=wai6;
 \xjp@SN 爲官=wai4;
+\xjp@SN 爲客人=wai6;
 \xjp@SN 爲家=wai6;
 \xjp@SN 爲實=wai6;
+\xjp@SN 爲左=wai6;
+\xjp@SN 爲市民=wai6;
 \xjp@SN 爲愛=wai6;
 \xjp@SN 爲我=wai6;
+\xjp@SN 爲戰爭=wai6;
+\xjp@SN 爲新人=wai6;
+\xjp@SN 爲球隊=wai6;
 \xjp@SN 爲老百=wai6;
 \xjp@SN 爲自=wai6;
+\xjp@SN 爲觀衆=wai6;
 \xjp@SN 爲賺=wai6;
 \xjp@SN 爲錢=wai6;
 \xjp@SN 爲阿=wai6;
+\xjp@SN 着名=zyu3;
+\xjp@SN 着書=zyu3;
+\xjp@SN 着有=zyu3;
 \xjp@SN 舖厚=pou1;
 \xjp@SN 舖咗=pou1;
 \xjp@SN 舖成=pou1;

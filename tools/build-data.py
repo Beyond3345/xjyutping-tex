@@ -146,6 +146,13 @@ CURATED_DEFAULTS = {
     # other reading comes from words (冚唪唥)
     '雀': 'zoek2',  # 'bird' alone (隻雀, 養雀); 麻雀 and 孔雀 are words
     '祇': 'zi2', '硏': 'jin4', '㨂': 'gaan2', '冚': 'kam2',
+    # 2026-12, after the example sentences of words.hk and the labelled speech:
+    # nouns with their changed tone and verbs as they are said alone
+    '位': 'wai2', '房': 'fong2', '片': 'pin2',
+    '匿': 'nei1', '搓': 'caai1', '漚': 'au3', '黏': 'nim4', '跣': 'sin3',
+    '腍': 'nam4', '剩': 'zing6', '著': 'zoek3',
+    '埲': 'bung6', '壅': 'ung1', '棘': 'kik1', '錐': 'jeoi1', '柒': 'cat6',
+    '晾': 'long3', '笏': 'wat1', '蓆': 'zek6',
 }
 
 # The reading of a character standing alone before the character(s) given:
@@ -252,6 +259,32 @@ CURATED_NEXT.update({
     **{'着' + c: 'zoek6' for c in '我你她他'},
 })
 
+# 2026-12: after the example sentences of words.hk
+CURATED_NEXT.update({
+    **{'上' + w: 'soeng5' for w in ('公司', '斜', '博士', '大佛', '月球', '互聯', '講台', '舞台', '台', '臺', '大陸', '電', '天台', '街')},
+    '下野': 'haa6', '下個隻': 'haa6',
+    **{'成' + w: 'seng4' for w in ('個月', '個鐘', '個人', '個公', '個地', '地', '八十', '九十', '二十', '二百', '八百', '九百', '粒', '副', '餐', '枱', '檯', '噉', '單', '身', '晚', '包', '萬', '個')},
+    **{'成' + w: 'sing4' for w in ('兩部', '兩半', '兩份', '兩邊', '三部', '三份', '四份', '龍')},
+    **{'咪' + c: 'mai5' for c in '攪郁嘈鬼理再阻'}, '咪以為': 'mai5', '咪春問': 'mai5', '咪走雞': 'mai5', '咪走開': 'mai5',
+    **{'請' + c: 'ceng2' for c in '工專左'},
+    **{'為' + w: 'wai6' for w in ('球隊', '觀眾', '新人', '戰爭', '市民', '客人', '左')},
+    **{'無' + c: 'mou5' for c in '咩晒乜嘢'},
+    **{'種' + c: 'zung3' for c in '菜花田樹草稻米'}, '種小麥': 'zung3',
+    '掂唔到': 'dim3', '掂唔倒': 'dim3', **{'掂' + c: 'dim3' for c in '到過落住電隻親'},
+    '重嘢': 'cung5', '重一重': 'cung5', '中六合': 'zung3', '中鉛': 'zung3', '中龍': 'zung3', '中佢': 'zung3',
+    **{'當' + c: 'dong3' for c in '賣沙補'},
+    **{'名' + c: 'ming4' for c in '菜畫酒句號詞著符'}, '揼邪': 'dap6', '揼下': 'dap6', '揼垃': 'dam2', '揼低': 'dam2', '揼晒': 'dam2',
+    **{'魚' + c: 'jyu4' for c in '骨尾乾腮鰓鱗類塘缸雷湯池網'},
+    '斷斤': 'dyun3', '斷件': 'dyun3', '斷磅': 'dyun3', '間板': 'gaan3', '撻咖': 'daat3',
+    **{'位' + c: 'wai6' for c in '於列居'}, '片葉': 'pin3', '片區': 'pin3', '片頭': 'pin3', '房事': 'fong4', **{'片' + c: 'pin3' for c in '樹海森草空片深天'}, **{'房' + c: 'fong4' for c in '租價市東產陵'},
+    '太醫': 'taai3', '太師': 'taai3', '太宗': 'taai3', '太子': 'taai3', '疊埋': 'daap6', '疊住': 'daap6', '請不': 'cing2',
+    '掉咗佢': 'deu6', **{'掉' + c: 'deu6' for c in '煙垃個啲'}, '抖下': 'tau2', '抖吓': 'tau2', '抖氣': 'tau2',
+    **{'釘' + c: 'deng1' for c in '埋返住喺'}, '搓手': 'co1', '位移': 'wai6', **{'正' + c: 'zing3' for c in '想係在喺眼好'},
+    '來𡁵': 'lai4', '來咗': 'lai4', '來緊': 'lai4', '來𠸏': 'lai4', '著書': 'zyu3', '著有': 'zyu3', '著名': 'zyu3',
+    '使到': 'si2', '使得': 'si2', '使到盡': 'sai2', '咁晏': 'gam3', '咁珍': 'gam3', '咁政': 'gam3', '咁牛': 'gam3', '咁乖': 'gam3', '咁窮': 'gam3',
+    '會唔會': 'wui5',
+})
+
 # The reading of a character standing alone after the character(s) given (the
 # last character of the pattern is the one read; ^ is the start of the run).
 # CURATED_NEXT comes first; longer patterns win; these come before
@@ -291,6 +324,33 @@ CURATED_PREV = {
     '餅帶': 'daai2', '盒帶': 'daai2', '過分': 'fan6',
 }
 
+# 2026-12: after the example sentences of words.hk
+CURATED_PREV.update({
+    **{c + '到': 'dou2' for c in '拎惹掂慳識搓映'},
+    **{c + '上': 'soeng5' for c in '釘刻送連衝黐扣'},
+    **{w + '下': 'haa6' for w in ('帶領', '指導', '陪同', '見證', '領導', '監督', '影響', '情況', '保護', '環境', '條件', '推動', '鼓勵', '陽光', '壓力')}, '妄下': 'haa6',
+    **{c + '成': 'seng4' for c in '得係'}, '建議請': 'ceng2', '以請': 'ceng2', '牧師請': 'ceng2', '以為請': 'cing2',
+    '^你咪': 'mai5',
+    '劈中': 'zung3', '唔中': 'zung3',  '理想中': 'zung1', '現實中': 'zung1', '事實中': 'zung1',
+    **{c + '正': 'zeng3' for c in '咁先'}, '真係正': 'zeng3', '得重': 'cung5', '拎重': 'cung5',
+    **{c + '試': 'si5' for c in '完緊備個終'}, '為名': 'ming4',
+    '冇人應': 'jing3', '咁應': 'jing3', '又唔應': 'jing3', '一撻': 'daat3',
+    **{c + '太': 'taai2' for c in '陳李張黃王羅林吳周劉楊鄭蔡梁許謝鄧'},
+    **{c + '文': 'man2' for c in '篇寫份嘢刨屌膠貼'},
+    **{c + '牌': 'paai2' for c in '情雀出塊打張隻洗抽'}, **{c + '個女': 'neoi2' for c in '你我佢^'},
+    **{c + '房': 'fong4' for c in '二三長樓心雲'}, **{c + '位': 'wai6' for c in '之配皇王帝即篡學登眾奪傳缺'}, '至位': 'wai6', '^位': 'wai6',
+    **{c + '片': 'pin3' for c in '一兩二三四五幾呢嗰成大每屬雪那這片'}, '呢片': 'pin3',
+    **{c + '碟': 'dip2' for c in '新錦璃光'},
+    **{c + '疊': 'dip6' for c in '重折堆'}, **{c + '平': 'peng4' for c in '夠鬼得貪較咁好最幾更抵'}, '粒糖': 'tong2', '個犯': 'faan2', '個盒': 'hap2', '講故': 'gu2', '聽故': 'gu2',
+    '好橋': 'kiu2', '咁橋': 'kiu2', '賣橋': 'kiu2', '我數': 'sou2', '條隊': 'deoi2', '排緊隊': 'deoi2', '香港隊': 'deoi2', '球隊': 'deoi2',
+    '仲使': 'sai2', '錢使': 'sai2', '咗來': 'lai4', '快啲掉': 'deu6', '咁掉': 'deu6',
+    **{c + '樓': 'lau2' for c in '賣買租供冇棟座層幢手啲起封睇二三四五六七八九十間落'},
+    **{c + '賊': 'caak2' for c in '做捉'},
+    **{'第' + c + '隊': 'deoi6' for c in '一二三四五六七八九十'},
+    **{c + '彈': 'taan4' for c in '琴佢'}, '退會': 'wui2', '迷會': 'wui2', '喺會': 'wui2', '勝會': 'wui6',
+    **{c + '剩': 'sing6' for c in '過只'},
+})
+
 # Short-vowel spellings of particles that some word lists use (la1 for 啦,
 # ga3 for 㗎) are written with aa in Jyutping; 嘞 is laak3.  At the end of
 # a word, 啊 and 㗎 take their usual tone rather than the rising one of a
@@ -329,6 +389,9 @@ CURATED_FINALS = {
     '女': 'neoi2',   # 我有一個三歲嘅女 'daughter'; 'female' comes before a noun
     '使': 'sai2',    # 未使, 夠佢使 'spend, use'; 'cause' needs an object
     '近': 'kan5',    # 好近, 離得近; 接近 and 附近 are words
+    # 2026-12, after words.hk: nouns with their changed tone
+    '碟': 'dip2', '籌': 'cau2',
+    '隊': 'deoi2', '啝': 'wo4',
 }
 
 # Variant shapes missing from the OpenCC tables.
@@ -715,6 +778,81 @@ CURATED_WORDS.update({
     '重重疊疊': 'cung4 cung4 dip6 dip6', '周柏豪': 'zau1 paak3 hou4', '苦瓜湯': 'fu2 gwaa1 tong1',
     '冇兒冇女': 'mou5 ji4 mou5 neoi5', '不好意思': 'bat1 hou2 ji3 si1', '出此下策': 'ceot1 ci2 haa6 caak3',
     '模擬考試': 'mou4 ji5 haau2 si5',
+})
+
+# 2026-12: where the build read a word otherwise than the word list or the
+# example sentences of words.hk, and two blind judges both took theirs.
+CURATED_WORDS.update({
+    '單刀赴會': 'daan1 dou1 fu6 wui6', '疊友': 'daap6 jau2', '疊幾': 'daap6 gei2',
+    '咪拘': 'mai5 keoi1', '侲侲哋': 'san5 san5 dei2', '乳溝': 'jyu5 kau1',
+    '咸片': 'haam4 pin2', '甘心命抵': 'gam1 sam1 ming6 dai2', '辣火頭': 'naat3 fo2 tau4',
+    '畢地': 'bat1 dei2', '咀藐藐': 'zeoi2 miu2 miu2', '開天索價落地還錢': 'hoi1 tin1 saak3 gaa3 lok6 dei6 waan4 cin4',
+    '黃皮樹了哥': 'wong4 pei2 syu6 liu1 go1', '疊正': 'daap6 zeng3', '急驚風遇著慢郎中': 'gap1 ging1 fung1 jyu6 zoek6 maan6 long4 zung1',
+    '立黐黐': 'nap6 ci1 ci1', '法蘭': 'faat3 laan1', '番薯葉': 'faan1 syu4 jip6',
+    '紅𩵼': 'hung4 jau2', '沬水': 'mei6 seoi2', '收唔收到': 'sau1 m4 sau1 dou2',
+    '有辦你睇': 'jau5 baan2 nei5 tai2', '達卡': 'daat6 kaa1', '調侃': 'tiu4 hon2',
+    '椅憑': 'ji2 peng1', '門骹': 'mun4 gaau3', '兩粒': 'loeng5 nap1',
+    '腍啤啤': 'nam4 be4 be4', '區會': 'keoi1 wui2', 
+    '跣呔': 'sin3 taai1', '雞髀打人牙鉸軟': 'gai1 bei2 daa2 jan4 ngaa4 gaau3 jyun5', '奶屎忽': 'laai2 si2 fat1',
+    '醫管局': 'ji1 gun2 guk2', '行運一條龍': 'haang4 wan6 jat1 tiu4 lung4', '省悟': 'sing2 ng6',
+    '盲目崇拜': 'maang4 muk6 sung4 baai3', '朝奉': 'ciu4 fung2', '下頷': 'haa6 ham5',
+    '嘰嘰𠺝𠺝': 'gi4 gi1 gat6 gat6', '靈魂人物': 'ling4 wan4 jan4 mat2', '挾腳': 'gip6 goek3',
+    '雞話': 'gai1 waa2', '打鑼打鼓': 'daa2 lo4 daa2 gu2', '花𡃁倞': 'faa1 leng1 keng1',
+    '柒少陣當幫忙': 'cat6 siu2 zan6 dong1 bong1 mong4', '單棟樓': 'daan1 dung6 lau2', '喺唔喺度': 'hai2 m4 hai2 dou6',
+    '骯髒': 'ong1 zong1', '喼弗': 'kip1 fit1', '亂噏': 'lyun6 ap1',
+    '上天有好生之德': 'soeng6 tin1 jau5 hou3 sang1 zi1 dak1', '港隊': 'gong2 deoi2', '復會': 'fuk6 wui2',
+    '渣渣聲': 'zaa4 zaa2 seng1', '柒過關家姐': 'cat6 gwo3 gwaan1 gaa1 ze2', '耷迫力': 'dap1 bik6 lik1',
+    '凹頭': 'aau3 tau2', '鏗鈴哐唥': 'king1 ling1 kwaang1 laang1', '鶴藪': 'hok6 dau3',
+    '骿骨': 'peng1 gwat1', '碾壓': 'zin2 aat3', '炖翁': 'dan6 jung1',
+    '𣲷油': 'nap6 jau2', '魚鮫': 'jyu4 gaau3', '閃炩炩': 'sim2 ling3 ling3',
+    '撈取': 'laau4 ceoi2', '吟噚': 'ngam4 cam4', '魚頭雲': 'jyu4 tau4 wan2',
+    '魚眼鏡頭': 'jyu4 ngaan5 geng3 tau4', '啡低': 'fe4 dai1', '依樣畫葫蘆': 'ji1 joeng6 waak6 wu4 lou4',
+    '魚眼鏡': 'jyu4 ngaan5 geng3', '坐銀望金': 'zo6 ngan4 mong6 gam1', '更生人士': 'gang1 sang1 jan4 si6',
+    '型英帥靚正': 'jing4 jing1 seoi3 leng3 zeng3', '電鰻': 'din6 maan6', '鶴藪白菜': 'hok6 dau3 baak6 coi3',
+    '神麴': 'san4 kuk1', '逆轉勝': 'jik6 zyun2 sing3', '唔着': 'm4 zoek6',
+    '厚叠叠': 'hau5 dep6 dep6', '𢪎蛋': 'faak3 daan2', '藐咀': 'miu2 zeoi2',
+    '充內行': 'cung1 noi6 hong4', '迫碟': 'bik1 dip2', '𠊎話': 'ngaai4 waa2',
+    '自生自滅': 'zi6 sang1 zi6 mit6', '鳩之媽碌': 'gau1 zi1 maa1 luk1', '著龍袍唔似太子': 'zoek3 lung4 pou4 m4 ci5 taai3 zi2',
+    '鉸腳': 'gaau3 goek3', '後上': 'hau6 soeng5', '窗骹': 'coeng1 gaau3',
+    '痾唔唔': 'o1 m1 m1', '七上八下': 'cat1 soeng5 baat3 haa6', '急驚風遇着慢郎中': 'gap1 ging1 fung1 jyu6 zoek6 maan6 long4 zung1',
+    '匙柄': 'ci4 beng3', '初試啼聲': 'co1 si3 tai4 sing1', '軨冚': 'ling1 kam2',
+    '我有啲': 'ngo5 jau5 di1', '凳憑': 'dang3 peng1', '滑嘟嘟': 'waat6 dyut1 dyut1',
+    '碳粉盒': 'taan3 fan2 hap2', '冇挨冇憑': 'mou5 aai1 mou5 bang6', '老嚙嚙': 'lou5 nget4 nget4',
+    '冇厘心機': 'mou5 lei4 sam1 gei1', '脾罅': 'bei2 laa3', '做親': 'zou6 can1',
+    '瓜𠮨藤藤𠮨瓜': 'gwaa1 naai3 tang4 tang4 naai3 gwaa1', '煙囱': 'jin1 tung1', 
+    '堅揪': 'gin1 cau1', '掰掰': 'baai1 baai3', '魚腮': 'jyu4 soi1',
+    '北京塡鴨': 'bak1 ging1 tin4 aap2', '老蘭': 'lou5 laan2', '由佢': 'jau4 keoi5',
+    '頻輪': 'pan4 lan4', '講乜': 'gong2 mat1', '被舖': 'pei5 pou1',
+    '𡃁倞': 'leng1 keng1', '鳩之孖碌': 'gau1 zi1 maa1 luk1', '阿駝瞓棺材': 'aa3 to2 fan3 gun1 coi4',
+    '乜嘢新絲蘿蔔皮': 'mat1 je5 san1 si1 lo4 baak6 pei4', '度住屎窟裁褲': 'dok6 zyu6 si2 fat1 coi4 fu3', '蠄蟧絲網': 'kam4 lou4 si1 mong1',
+    '辣手摧花': 'laat6 sau2 ceoi1 faa1', '朝著': 'ciu4 zoek6', '扭盡六壬': 'nau2 zeon6 luk6 jam4',
+    '掣面': 'zai3 min2', '屙唔唔': 'o1 m1 m1', '尖聲': 'zim1 seng1',
+    '三個女人一個墟': 'saam1 go3 neoi5 jan2 jat1 go3 heoi1', '飛虎隊': 'fei1 fu2 deoi2', '出師有名': 'ceot1 si1 jau5 ming4',
+    '上壆': 'soeng5 bok3', '乙反': 'ji1 faan2', '上天花板': 'soeng5 tin1 faa1 baan2',
+    '目標人物': 'muk6 biu1 jan4 mat2', '痾唔': 'o1 m1', '奶屎窟': 'laai2 si2 fat1',
+    '蹺口': 'kiu5 hau2', '呻窮': 'san3 kung4', '吊頸都要抖下氣': 'diu3 geng2 dou1 jiu3 tau2 haa5 hei3',
+    '畫舫': 'waa6 fong2', '滴水': 'dik6 seoi2', '麻骨枴杖': 'maa4 gwat1 gwaai2 zoeng2',
+    '挨憑': 'aai1 bang6', '利事逗來': 'lai6 si6 dau6 loi4', '拉釘': 'laai1 deng1',
+    '主會': 'zyu2 wui2', '𣲷黐黐': 'nap6 ci1 ci1', '嶼巴': 'jyu4 baa1',
+    '牙鉸戰': 'ngaa4 gaau3 zin3', '雜扒': 'zaap6 paa2', '頭禡': 'tau4 ngaa4',
+    '耷車': 'dap1 ce1', '晾高': 'long3 gou1',
+    '龕位': 'ham1 wai2', '鷄話': 'gai1 waa2', '水話': 'seoi2 waa2',
+    '神麯': 'san4 kuk1', '端端度度': 'dyun1 dyun1 dok6 dok6', '羅厘': 'lo3 li1',
+    '螳臂當車': 'tong4 bei3 dong2 geoi1', '重仔': 'cung5 zai2', '咪表': 'mai1 biu1',
+    '返趄': 'faan1 ce2', '鷄髀打人牙鉸軟': 'gai1 bei2 daa2 jan4 ngaa4 gaau3 jyun5', '白豆': 'baak6 dau2',
+    '域多利亞城': 'wik6 do1 lei6 aa3 sing4', '去定': 'heoi3 ding6', '冷泡': 'laang5 paau3',
+    '重囝': 'cung5 zai2', '𢪎個輪': 'faak3 go3 leon2', '幫到你': 'bong1 dou2 nei5',
+    '坐亞望冠': 'zo6 aa3 mong6 gun3', '着唔落': 'zoek3 m4 lok6', '值理會': 'zik6 lei5 wui2',
+    '磧數': 'zaak6 sou3', '柒出國際': 'cat6 ceot1 gwok3 zai3', '敬業樂群': 'ging3 jip6 ngaau6 kwan4',
+    '唔臭腥': 'm4 cau3 seng1', '拍乸': 'paat1 naa4', '抱憾終生': 'pou5 ham6 zung1 sang1',
+    '髧兜': 'dam3 dau1', '中國歷史上': 'zung1 gwok3 lik6 si2 soeng6', '力行鷄': 'lik6 hang4 gai1',
+    '玩到大': 'waan2 dou3 daai6', '蕃薯葉': 'faan1 syu4 jip6', '墊住': 'zin3 zyu6',
+    '放緩': 'fong3 wun6', '夠晒皮': 'gau3 saai3 pei2', '木行': 'muk6 hong2',
+    '一擗泥': 'jat1 pet6 nai4', '炩面': 'ling6 min2', '鯊魚': 'saa1 jyu4',
+    '轉按': 'zyun2 on3', '有錢冇碇使': 'jau5 cin2 mou5 deng6 sai2', '打荷': 'daa2 ho2',
+    '前頭婆': 'cin4 tau4 po4', '食七咁食': 'sik6 cat1 gam2 sik6', '愈幫愈忙': 'jyut6 bong1 jyut6 mong4',
+    '沙白': 'saa1 baak2', '到貼地': 'dou3 tip3 dei2', '咭牌': 'kaat1 paai2',
+    '會景': 'wui6 ging2', '可怒也': 'ko1 nu1 je1', '屙唔': 'o1 m1',
 })
 
 # Words of CC-Canto and the CC-CEDICT Cantonese readings that are not added
