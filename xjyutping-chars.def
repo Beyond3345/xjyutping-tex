@@ -7,7 +7,7 @@
 %%          ToJyutping word list (CanCLID, BSD-2-Clause),
 %%          words.hk word list (public domain),
 %%          cantonese-books-data readings of characters (no licence stated).
-\ProvidesFile{xjyutping-chars.def}[2026/12/23 v2.0.2 xjyutping character data]
+\ProvidesFile{xjyutping-chars.def}[2026/12/26 v2.1.0 xjyutping character data]
 \xjp@C 〇ling4;
 \xjp@C 㐀jau1;
 \xjp@C 㐁dou6;
@@ -28594,10 +28594,12 @@
 \xjp@N 成龍=sing4;
 \xjp@N 房事=fong4;
 \xjp@N 房價=fong4;
+\xjp@N 房地=fong4;
 \xjp@N 房市=fong4;
 \xjp@N 房東=fong4;
 \xjp@N 房產=fong4;
 \xjp@N 房租=fong4;
+\xjp@N 房貸=fong4;
 \xjp@N 房陵=fong4;
 \xjp@N 抖下=tau2;
 \xjp@N 抖吓=tau2;
@@ -28818,6 +28820,7 @@
 \xjp@P 五名=ming4;
 \xjp@P 五樓=lau2;
 \xjp@P 五片=pin3;
+\xjp@P 交房=fong4;
 \xjp@P 人當=dong3;
 \xjp@P 仍然咁=gam3;
 \xjp@P 以為請=cing2;

@@ -7,7 +7,7 @@
 %%          ToJyutping word list (CanCLID, BSD-2-Clause),
 %%          words.hk word list (public domain),
 %%          CC-Canto and CC-CEDICT Cantonese readings (CC BY-SA 3.0).
-\ProvidesFile{xjyutping-words.def}[2026/12/23 v2.0.2 xjyutping word data]
+\ProvidesFile{xjyutping-words.def}[2026/12/26 v2.1.0 xjyutping word data]
 \xjp@W 㓟皮=pai1 pei4;
 \xjp@W 㓟菠蘿皮=pai1 bo1 lo4 pei4;
 \xjp@W 㓟蘋果=pai1 ping4 gwo2;
@@ -39444,7 +39444,6 @@
 \xjp@W 房事=fong4 si6;
 \xjp@W 房勞=fong4 lou4;
 \xjp@W 房地產=fong4 dei6 caan2;
-\xjp@W 房地美=fong4 dei6 mei5;
 \xjp@W 房契=fong4 kai3;
 \xjp@W 房委會=fong4 wai2 wui2;
 \xjp@W 房子=fong4 zi2;
@@ -60299,6 +60298,7 @@
 \xjp@W 烏都話=wu1 dou1 waa2;
 \xjp@W 烏都語=wu1 dou1 jyu5;
 \xjp@W 烏里雅蘇臺=wu1 lei5 ngaa5 sou1 toi4;
+\xjp@W 烏錐馬=wu1 zeoi1 maa5;
 \xjp@W 烏雞=wu1 gai1;
 \xjp@W 烏雲=wu1 wan4;
 \xjp@W 烏頭=wu1 tau2;
@@ -136788,7 +136788,6 @@
 \xjp@K 房中術=143;
 \xjp@K 房事=142;
 \xjp@K 房地產=116;
-\xjp@K 房地美=142;
 \xjp@K 房契=143;
 \xjp@K 房委會=157;
 \xjp@K 房子=105;

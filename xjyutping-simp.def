@@ -3,7 +3,7 @@
 %% see README.md for the sources and their authors.
 %% Sources: OpenCC character and phrase tables (Apache-2.0), and the
 %%          sources of xjyutping-words.def.
-\ProvidesFile{xjyutping-simp.def}[2026/12/23 v2.0.2 xjyutping simplified-input data]
+\ProvidesFile{xjyutping-simp.def}[2026/12/26 v2.1.0 xjyutping simplified-input data]
 \xjp@SA 㐷傌;
 \xjp@SA 㐽偑;
 \xjp@SA 㑇㑳;

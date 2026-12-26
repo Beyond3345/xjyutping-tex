@@ -21,8 +21,8 @@
   {\end{Verbatim}\par\noindent\ignorespacesafterend}
 
 \title{\pkg{xjyutping}: Jyutping above Chinese characters}
-\author{Version 2.0.2}
-\date{23 December 2026}
+\author{Version 2.1.0}
+\date{26 December 2026}
 
 \begin{document}
 \maketitle
@@ -563,11 +563,12 @@ The readings come from six groups of sources, which
   the words, with rime-cantonese treated as authoritative,
 \item the word list of \pkg{ToJyutping} (BSD 2-Clause), which chooses
   between the readings that rime-cantonese gives a word, following Hong Kong
-  usage (公園 \emph{gung1 jyun2}), and adds 334 words,
+  usage (公園 \emph{gung1 jyun2}), and adds 298 words,
 \item CC-Canto and the Cantonese readings of CC-CEDICT (both CC~BY-SA~3.0, by
-  Pleco), as distributed with Jyut Dictionary, which add 2\,519 words, each
+  Pleco), as distributed with Jyut Dictionary, which add 2\,542 words, each
   only where it changes a reading and passes checks against rime-cantonese,
-\item the word list of words.hk (粵典, public domain), which adds 394 words,
+\item the word list of words.hk (粵典, public domain), which adds 385 words
+  and corrected about 450 readings,
 \item the book data of 粵音資料集叢, which gives the readings of 640 rare
   characters that the others lack and
 \item the variant tables of OpenCC (Apache-2.0), together with its tables
@@ -584,12 +585,17 @@ simplified text) from these sources.
 
 We measured the accuracy on seven corpora. On the Hong Kong Cantonese Corpus
 (HKCanCor), whose 161\,045 characters of conversation were annotated with
-Jyutping by hand, the package reads 95.9\% of the characters correctly on
-the half of the files kept out of the tuning, and 98.2\% of the characters
+Jyutping by hand, the package reads 96.0\% of the characters correctly on
+the half of the files kept out of the tuning, and 98.3\% of the characters
 outside sentence-final particles and interjections. On the particles of
-CantoMap, which were transcribed by ear, it reads 97.5\%, and on fresh
+CantoMap, which were transcribed by ear, it reads 97.6\%, and on fresh
 sentences of SpiCE, MagicHub and WenetSpeech-Yue, where the systems
-disagree, its reading was judged right in 95.3\% of the cases.
+disagree, its reading was judged right in 95.3\% of the cases. On the
+example sentences of the words.hk entries kept out of the tuning it reads
+98.8\% of the characters correctly, leaving out particles. Those sentences
+(\textcopyright{} Hong Kong Lexicography Limited, Non-Commercial Open Data
+License) were used to find and test wrong readings, and none of their text is
+included.
 
 The package code (\texttt{xjyutping.sty} and \texttt{xjyutping.lua}) is
 released under the \LaTeX{} Project Public License (LPPL) 1.3c. The data

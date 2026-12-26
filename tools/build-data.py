@@ -78,7 +78,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent     # xjyutping-tex
 ROOT = REPO.parent / 'jyutData'                            # the sources
 PY_DATA = REPO.parent / 'xjyutping-py' / 'src' / 'xjyutping' / 'data'
 SYL = re.compile(r'^[a-z]+[1-6]$')
-VERSION = '2026/12/23 v2.0.2'
+VERSION = '2026/12/26 v2.1.0'
 
 # Standalone default readings.  The first block settles characters that
 # rime-cantonese leaves undecided (every reading has the same weight); the
@@ -276,7 +276,7 @@ CURATED_NEXT.update({
     **{'名' + c: 'ming4' for c in '菜畫酒句號詞著符'}, '揼邪': 'dap6', '揼下': 'dap6', '揼垃': 'dam2', '揼低': 'dam2', '揼晒': 'dam2',
     **{'魚' + c: 'jyu4' for c in '骨尾乾腮鰓鱗類塘缸雷湯池網'},
     '斷斤': 'dyun3', '斷件': 'dyun3', '斷磅': 'dyun3', '間板': 'gaan3', '撻咖': 'daat3',
-    **{'位' + c: 'wai6' for c in '於列居'}, '片葉': 'pin3', '片區': 'pin3', '片頭': 'pin3', '房事': 'fong4', **{'片' + c: 'pin3' for c in '樹海森草空片深天'}, **{'房' + c: 'fong4' for c in '租價市東產陵'},
+    **{'位' + c: 'wai6' for c in '於列居'}, '片葉': 'pin3', '片區': 'pin3', '片頭': 'pin3', '房事': 'fong4', **{'片' + c: 'pin3' for c in '樹海森草空片深天'}, **{'房' + c: 'fong4' for c in '租價市東產陵地貸'},
     '太醫': 'taai3', '太師': 'taai3', '太宗': 'taai3', '太子': 'taai3', '疊埋': 'daap6', '疊住': 'daap6', '請不': 'cing2',
     '掉咗佢': 'deu6', **{'掉' + c: 'deu6' for c in '煙垃個啲'}, '抖下': 'tau2', '抖吓': 'tau2', '抖氣': 'tau2',
     **{'釘' + c: 'deng1' for c in '埋返住喺'}, '搓手': 'co1', '位移': 'wai6', **{'正' + c: 'zing3' for c in '想係在喺眼好'},
@@ -338,7 +338,7 @@ CURATED_PREV.update({
     **{c + '太': 'taai2' for c in '陳李張黃王羅林吳周劉楊鄭蔡梁許謝鄧'},
     **{c + '文': 'man2' for c in '篇寫份嘢刨屌膠貼'},
     **{c + '牌': 'paai2' for c in '情雀出塊打張隻洗抽'}, **{c + '個女': 'neoi2' for c in '你我佢^'},
-    **{c + '房': 'fong4' for c in '二三長樓心雲'}, **{c + '位': 'wai6' for c in '之配皇王帝即篡學登眾奪傳缺'}, '至位': 'wai6', '^位': 'wai6',
+    **{c + '房': 'fong4' for c in '二三長樓心雲交'}, **{c + '位': 'wai6' for c in '之配皇王帝即篡學登眾奪傳缺'}, '至位': 'wai6', '^位': 'wai6',
     **{c + '片': 'pin3' for c in '一兩二三四五幾呢嗰成大每屬雪那這片'}, '呢片': 'pin3',
     **{c + '碟': 'dip2' for c in '新錦璃光'},
     **{c + '疊': 'dip6' for c in '重折堆'}, **{c + '平': 'peng4' for c in '夠鬼得貪較咁好最幾更抵'}, '粒糖': 'tong2', '個犯': 'faan2', '個盒': 'hap2', '講故': 'gu2', '聽故': 'gu2',
@@ -783,6 +783,7 @@ CURATED_WORDS.update({
 # 2026-12: where the build read a word otherwise than the word list or the
 # example sentences of words.hk, and two blind judges both took theirs.
 CURATED_WORDS.update({
+    '烏錐馬': 'wu1 zeoi1 maa5',  # written for 烏騅, the horse
     '單刀赴會': 'daan1 dou1 fu6 wui6', '疊友': 'daap6 jau2', '疊幾': 'daap6 gei2',
     '咪拘': 'mai5 keoi1', '侲侲哋': 'san5 san5 dei2', '乳溝': 'jyu5 kau1',
     '咸片': 'haam4 pin2', '甘心命抵': 'gam1 sam1 ming6 dai2', '辣火頭': 'naat3 fo2 tau4',
