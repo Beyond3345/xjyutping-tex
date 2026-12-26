@@ -18,6 +18,7 @@ OPENCC=e02cb540b9f98b2da7868b4e8f7b43f88bacadc5   # BYVoid/OpenCC, 2026-09-20
 BOOKS=02740c7e136e2766d7931a37ed0633aa41009ae1    # jyutnet/cantonese-books-data, 2026-09-25
 JYUTDICT=26526015424de3f9c30cd9c7e42b96dadb068b6a # aaronhktan/jyut-dict, 2026-09-28
 TOJYUTPING=a692787e9af65b27310580604b1d69b96b2165be # CanCLID/ToJyutping 3.2.0, 2026-02-17
+WORDSHK=45163a99003f0d9773ba9ec8b17a364f97b6467febf8bd9528016d67a8c183ae # SHA-256 of words.hk's wordslist.json, 2026-12-26
 
 dir=${1:-$(cd "$(dirname "$0")/../.." && pwd)/jyutData}
 mkdir -p "$dir"
@@ -102,4 +103,15 @@ fi
 # (src/ToJyutping/trie.txt) holds the word list; build-data.py imports it.
 if missing ToJyutping-main; then
     repo CanCLID/ToJyutping "$TOJYUTPING" ToJyutping-main
+fi
+
+# words.hk (粵典) word list with Jyutping (public domain).  The site keeps only
+# the current list, so a later copy may differ from the one the data was
+# built from.
+if missing words-hk; then
+    mkdir -p words-hk.part
+    curl -fsSL -o words-hk.part/wordslist.json https://words.hk/faiman/analysis/wordslist.json
+    echo "$WORDSHK  words-hk.part/wordslist.json" | shasum -a 256 -c - > /dev/null 2>&1 ||
+        echo "words-hk: newer than the copy used for the build; the data may come out different" >&2
+    mv words-hk.part words-hk
 fi
